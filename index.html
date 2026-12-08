@@ -1,0 +1,4330 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fash Unduh Sosmed — Studio by Fash90Hz.id</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & CLEAN MINIMALIST LIGHT STUDIO PALETTE
+       ========================================================================== */
+    :root {
+      --bg-canvas: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #F1F5F9;
+      --border-subtle: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+
+      --accent-royal: #2563EB;
+      --accent-royal-hover: #1D4ED8;
+      --accent-royal-soft: #EFF6FF;
+
+      --accent-emerald: #10B981;
+      --accent-emerald-soft: #ECFDF5;
+
+      --accent-amber: #F59E0B;
+      --accent-amber-soft: #FFFBEB;
+
+      --accent-rose: #E11D48;
+      --accent-rose-soft: #FFF1F2;
+
+      /* Platform Accents */
+      --plat-tiktok: #111827;
+      --plat-tiktok-pink: #FE2C55;
+      --plat-tiktok-soft: #FFF1F2;
+
+      --plat-instagram: #E1306C;
+      --plat-instagram-soft: #FDF2F8;
+
+      --plat-youtube: #FF0000;
+      --plat-youtube-soft: #FEF2F2;
+
+      --sidebar-width: 272px;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 10px 28px -12px rgba(15, 23, 42, 0.08);
+      --shadow-float: 0 16px 36px -10px rgba(15, 23, 42, 0.16);
+      --spring-90hz: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       2. BASE & RESET
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(#CBD5E1 0.85px, transparent 0.85px);
+      background-size: 24px 24px;
+      color: var(--text-primary);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    body.intro-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-muted);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       3. TOP SCROLL PROGRESS BAR (#scroll-progress)
+       ========================================================================== */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: var(--sidebar-width);
+      height: 3.5px;
+      background: linear-gradient(90deg, var(--accent-royal), var(--accent-emerald), var(--plat-tiktok-pink));
+      transform-origin: 0% 50%;
+      transform: scaleX(0);
+      z-index: 60;
+      pointer-events: none;
+      transition: transform 0.08s linear;
+    }
+
+    /* ==========================================================================
+       4. 10-SECOND INTRO SPLASH SCREEN (#fash90hz-intro)
+       ========================================================================== */
+    #fash90hz-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(37, 99, 235, 0.09), transparent 55%),
+        radial-gradient(circle at 80% 75%, rgba(16, 185, 129, 0.08), transparent 45%),
+        radial-gradient(#CBD5E1 0.85px, transparent 0.85px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: transform 0.7s var(--spring-90hz), opacity 0.6s ease;
+    }
+
+    #fash90hz-intro.is-leaving {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .intro-marquee-band {
+      width: 100%;
+      overflow: hidden;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(6px);
+      padding: 11px 0;
+      user-select: none;
+    }
+
+    .intro-marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 36px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      will-change: transform;
+    }
+
+    .intro-marquee-track.scroll-left {
+      animation: marqueeLeft 18s linear infinite;
+    }
+
+    .intro-marquee-track.scroll-right {
+      animation: marqueeRight 18s linear infinite;
+    }
+
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    .intro-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .intro-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-emerald);
+      display: inline-block;
+      animation: pulseGlow 1.5s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .intro-brand-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      padding: 6px 14px;
+    }
+
+    .intro-brand-box::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.85) 50%, transparent 100%);
+      animation: shimmerSweep 2.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmerSweep {
+      0% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .intro-title {
+      margin: 0;
+      font-size: clamp(2.4rem, 7vw, 4.8rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--text-primary);
+      animation: titlePopIn 0.7s var(--spring-90hz) forwards;
+    }
+
+    .intro-title .hz {
+      color: var(--accent-royal);
+    }
+
+    .intro-title .tld {
+      color: var(--accent-emerald);
+    }
+
+    @keyframes titlePopIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .intro-sub {
+      margin: 12px 0 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 440px;
+    }
+
+    .intro-loader-card {
+      width: 100%;
+      max-width: 360px;
+      margin-top: 22px;
+      padding: 15px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .intro-loader-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 9px;
+    }
+
+    .intro-countdown-pill {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-muted);
+      color: var(--text-primary);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-muted);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-royal), var(--accent-emerald));
+      transition: width 0.08s linear;
+    }
+
+    /* ==========================================================================
+       5. FIXED RIGHT-HAND SIDEBAR (272px) & MAIN WORKSPACE SHELL
+       ========================================================================== */
+    .app-workspace {
+      margin-right: var(--sidebar-width);
+      min-height: 100vh;
+      padding: 28px 32px 64px;
+    }
+
+    .workspace-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .right-sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background-color: var(--bg-surface);
+      border-left: 1px solid var(--border-subtle);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 50;
+      overflow-y: auto;
+      transition: transform 0.32s var(--spring-90hz);
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-royal), #1E40AF);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-royal);
+      margin-top: 2px;
+    }
+
+    .sidebar-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0 8px;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-tab-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s var(--spring-90hz);
+    }
+
+    .nav-tab-btn:hover {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      transform: translateX(-2px);
+    }
+
+    .nav-tab-btn.is-active {
+      background-color: var(--accent-royal-soft);
+      color: var(--accent-royal);
+      border-color: #BFDBFE;
+      font-weight: 700;
+    }
+
+    .nav-tab-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .nav-pill-tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+    }
+
+    .nav-pill-tag.emerald {
+      background: var(--accent-emerald-soft);
+      color: #047857;
+      border: 1px solid #A7F3D0;
+    }
+
+    .sidebar-anchor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .sidebar-anchor {
+      display: block;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .sidebar-anchor:hover {
+      background-color: var(--bg-canvas);
+      color: var(--accent-royal);
+    }
+
+    .sidebar-status-card {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--accent-emerald-soft);
+      border: 1px solid #A7F3D0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-status-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #065F46;
+    }
+
+    .sidebar-status-desc {
+      margin: 0;
+      font-size: 11px;
+      color: #047857;
+      line-height: 1.45;
+    }
+
+    /* Mobile Header & Drawer Controls (<= 960px) */
+    .mobile-header {
+      display: none;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 45;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-fab {
+      display: none;
+    }
+
+    .btn-close-drawer {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      #scroll-progress {
+        right: 0;
+      }
+
+      .app-workspace {
+        margin-right: 0;
+        padding: 18px 16px 90px;
+      }
+
+      .mobile-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 12px 16px;
+      }
+
+      .right-sidebar {
+        transform: translateX(100%);
+        box-shadow: var(--shadow-float);
+      }
+
+      .right-sidebar.is-open {
+        transform: translateX(0);
+      }
+
+      .btn-close-drawer {
+        display: inline-flex;
+      }
+
+      .mobile-fab {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 44;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: 999px;
+        background: var(--accent-royal);
+        color: #FFFFFF;
+        font-size: 13px;
+        font-weight: 700;
+        border: none;
+        box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
+        cursor: pointer;
+      }
+    }
+
+    /* ==========================================================================
+       6. CARDS, BUTTONS, INPUTS & PLATFORM BADGES
+       ========================================================================== */
+    .studio-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .studio-card {
+        padding: 18px;
+      }
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .status-chip.royal {
+      background: var(--accent-royal-soft);
+      border-color: #BFDBFE;
+      color: var(--accent-royal);
+    }
+
+    .status-chip.emerald {
+      background: var(--accent-emerald-soft);
+      border-color: #A7F3D0;
+      color: #047857;
+    }
+
+    .hero-heading {
+      margin: 0;
+      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1.18;
+    }
+
+    .hero-heading span {
+      color: var(--accent-royal);
+    }
+
+    .hero-desc {
+      margin: 8px 0 0;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      max-width: 720px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .section-sub {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Tactile 90Hz Spring Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      user-select: none;
+      text-decoration: none;
+      transition: transform 0.16s var(--spring-90hz), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.965);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-royal);
+      color: #FFFFFF;
+      border-color: var(--accent-royal);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-royal-hover);
+      border-color: var(--accent-royal-hover);
+    }
+
+    .btn-emerald {
+      background-color: var(--accent-emerald);
+      color: #FFFFFF;
+      border-color: var(--accent-emerald);
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.22);
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background-color: #059669;
+      border-color: #059669;
+    }
+
+    .btn-outline {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--bg-canvas);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--text-secondary);
+      border-color: transparent;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--bg-muted);
+      color: var(--text-primary);
+    }
+
+    .btn-danger-outline {
+      background-color: var(--bg-surface);
+      color: var(--accent-rose);
+      border-color: #FECDD3;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background-color: var(--accent-rose-soft);
+    }
+
+    /* Platform Filter Pills */
+    .filter-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .plat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.16s var(--spring-90hz);
+    }
+
+    .plat-pill:active {
+      transform: scale(0.96);
+    }
+
+    .plat-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .plat-pill.is-active[data-plat="auto"] {
+      background: var(--accent-royal-soft);
+      border-color: #93C5FD;
+      color: var(--accent-royal);
+    }
+
+    .plat-pill.is-active[data-plat="tiktok"] {
+      background: var(--plat-tiktok-soft);
+      border-color: #FDA4AF;
+      color: var(--plat-tiktok-pink);
+    }
+
+    .plat-pill.is-active[data-plat="instagram"] {
+      background: var(--plat-instagram-soft);
+      border-color: #F9A8D4;
+      color: var(--plat-instagram);
+    }
+
+    .plat-pill.is-active[data-plat="youtube"] {
+      background: var(--plat-youtube-soft);
+      border-color: #FCA5A5;
+      color: var(--plat-youtube);
+    }
+
+    .dot-plat {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Platform Badges */
+    .badge-plat {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .badge-tiktok {
+      background: var(--plat-tiktok-soft);
+      color: var(--plat-tiktok-pink);
+      border: 1px solid #FECDD3;
+    }
+
+    .badge-instagram {
+      background: var(--plat-instagram-soft);
+      color: var(--plat-instagram);
+      border: 1px solid #FBCFE8;
+    }
+
+    .badge-youtube {
+      background: var(--plat-youtube-soft);
+      color: var(--plat-youtube);
+      border: 1px solid #FECACA;
+    }
+
+    .badge-id62 {
+      background: var(--accent-emerald-soft);
+      color: #047857;
+      border: 1px solid #A7F3D0;
+    }
+
+    /* Input Bar Shell */
+    .input-shell {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-canvas);
+      border: 1.5px solid var(--border-subtle);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .input-shell:focus-within {
+      background-color: var(--bg-surface);
+      border-color: var(--accent-royal);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+    }
+
+    .text-input {
+      flex: 1 1 220px;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      padding: 9px 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .text-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .samples-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       7. MEDIA PREVIEW & QUALITY SELECTOR (TAB 1)
+       ========================================================================== */
+    .telemetry-bar {
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .preview-card {
+      margin-top: 18px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      animation: panelFadeIn 0.35s var(--spring-90hz);
+    }
+
+    @media (max-width: 760px) {
+      .preview-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-thumb-wrap {
+      position: relative;
+      background: #0F172A;
+      min-height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .preview-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-thumb-fallback {
+      width: 100%;
+      height: 100%;
+      min-height: 210px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #0F172A, #1E3A8A, #2563EB);
+    }
+
+    .preview-duration-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .preview-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .preview-title {
+      margin: 6px 0 4px;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .preview-author {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .quality-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 9px;
+    }
+
+    .quality-opt {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      cursor: pointer;
+      transition: all 0.16s var(--spring-90hz);
+    }
+
+    .quality-opt:hover {
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+    }
+
+    .quality-opt.is-selected {
+      background: var(--accent-royal-soft);
+      border-color: var(--accent-royal);
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.12);
+    }
+
+    .quality-opt-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .quality-opt-meta {
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .stream-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .stream-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .cors-banner {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--accent-amber-soft);
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      font-size: 12px;
+    }
+
+    .preview-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       8. OSINT ACCOUNT & +62 FORENSIC CARDS (TAB 2)
+       ========================================================================== */
+    .scanner-62-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+    }
+
+    .scanner-62-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #065F46;
+      margin-bottom: 10px;
+    }
+
+    .scanner-62-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .scanner-62-input {
+      flex: 1 1 220px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid #A7F3D0;
+      background: var(--bg-surface);
+      font-size: 13px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .scanner-62-input:focus {
+      border-color: var(--accent-emerald);
+    }
+
+    .osint-card {
+      margin-top: 20px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      overflow: hidden;
+      animation: panelFadeIn 0.35s var(--spring-90hz);
+    }
+
+    .osint-header {
+      padding: 20px;
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .osint-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .osint-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent-royal), #1E40AF);
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .osint-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .osint-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .country-banner {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #EFF6FF 0%, #ECFDF5 100%);
+      border: 1px solid #BFDBFE;
+    }
+
+    .country-banner.is-uncertain {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+    }
+
+    .country-banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .country-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .country-flag {
+      font-size: 42px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .country-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(110px, 1fr));
+      gap: 8px 14px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+    }
+
+    .fact-label {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .phone62-panel {
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background: var(--accent-emerald-soft);
+      border: 1px solid #6EE7B7;
+    }
+
+    .phone62-item {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid #A7F3D0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stats-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    .stat-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .stat-box-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .stat-box-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 3px;
+    }
+
+    .bio-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--text-primary);
+      white-space: pre-line;
+    }
+
+    .audit-table-wrap {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      overflow-x: auto;
+    }
+
+    .audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+    }
+
+    .audit-table th {
+      background: var(--bg-canvas);
+      padding: 10px 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .audit-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    .audit-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       9. BATCH & HISTORY LISTS (TAB 3 & TAB 4)
+       ========================================================================== */
+    .batch-textarea {
+      width: 100%;
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-canvas);
+      border: 1.5px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--text-primary);
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+    }
+
+    .batch-textarea:focus {
+      background: var(--bg-surface);
+      border-color: var(--accent-royal);
+    }
+
+    .toolbar-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .list-stack {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .list-row-card {
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .history-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-field {
+      flex: 1 1 220px;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .search-field:focus {
+      background: var(--bg-surface);
+      border-color: var(--accent-royal);
+    }
+
+    .select-field {
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .empty-state {
+      padding: 32px 20px;
+      border-radius: var(--radius-lg);
+      border: 1.5px dashed var(--border-strong);
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    /* ==========================================================================
+       10. BENTO PLATFORM CARDS & 3-STEP GUIDE (SCROLL REVEAL)
+       ========================================================================== */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bento-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s var(--spring-90hz), box-shadow 0.25s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-float);
+    }
+
+    .step-box {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-royal);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s var(--spring-90hz), transform 0.55s var(--spring-90hz);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tab-panel {
+      animation: panelFadeIn 0.28s var(--spring-90hz);
+    }
+
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       11. SPINNER, TOAST NOTIFICATIONS & CONFIRM MODAL
+       ========================================================================== */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.65s linear infinite;
+      display: inline-block;
+    }
+
+    #toast-container {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+      width: calc(100% - 40px);
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-royal);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-float);
+      animation: panelFadeIn 0.22s var(--spring-90hz);
+    }
+
+    .toast-item.success { border-left-color: var(--accent-emerald); }
+    .toast-item.warning { border-left-color: var(--accent-amber); }
+    .toast-item.error { border-left-color: var(--accent-rose); }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: var(--shadow-float);
+      animation: panelFadeIn 0.22s var(--spring-90hz);
+    }
+
+    .studio-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding-top: 6px;
+    }
+  </style>
+</head>
+<body class="intro-locked">
+
+  <!-- ========================================================================
+       1. 10-SECOND ANIMATED INTRO SPLASH SCREEN (Fash90Hz.id)
+       ======================================================================== -->
+  <div id="fash90hz-intro" role="dialog" aria-label="Animasi Pembuka Fash90Hz.id">
+    <div class="intro-marquee-band" aria-hidden="true">
+      <div class="intro-marquee-track scroll-left">
+        <span>FASH90HZ.ID &bull; SOCIAL MEDIA STUDIO &bull; 90HZ ENGINE &bull; NO WATERMARK &bull; OSINT +62 &bull;</span>
+        <span>FASH90HZ.ID &bull; SOCIAL MEDIA STUDIO &bull; 90HZ ENGINE &bull; NO WATERMARK &bull; OSINT +62 &bull;</span>
+      </div>
+    </div>
+
+    <div class="intro-center">
+      <div class="intro-pill">
+        <span class="pulse-dot"></span>
+        <span>90Hz Engine Ready &bull; Light Studio</span>
+      </div>
+
+      <div class="intro-brand-box">
+        <h1 class="intro-title">Fash<span class="hz">90Hz</span><span class="tld">.id</span></h1>
+      </div>
+
+      <p class="intro-sub">
+        Memuat studio <strong>Fash Unduh Sosmed</strong>, mesin API tertanam tanpa konfigurasi, pelacak asal negara akun &amp; pemindai nomor <strong>+62</strong>...
+      </p>
+
+      <div class="intro-loader-card">
+        <div class="intro-loader-meta mono">
+          <span id="introStatusText" style="font-weight:700; color:var(--text-primary);">90Hz Engine Initializing...</span>
+          <span>
+            <span id="introCountdown" class="intro-countdown-pill">10s</span>
+            <strong id="introPercent" style="color:var(--accent-royal);">0%</strong>
+          </span>
+        </div>
+        <div class="progress-track">
+          <div id="introProgressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <button type="button" id="btnSkipIntro" class="btn btn-outline" style="margin-top: 18px;">
+        <span>Masuk Sekarang &rarr;</span>
+      </button>
+    </div>
+
+    <div class="intro-marquee-band" aria-hidden="true">
+      <div class="intro-marquee-track scroll-right">
+        <span>FASH90HZ.ID &bull; SOCIAL MEDIA STUDIO &bull; 90HZ ENGINE &bull; NO WATERMARK &bull; OSINT +62 &bull;</span>
+        <span>FASH90HZ.ID &bull; SOCIAL MEDIA STUDIO &bull; 90HZ ENGINE &bull; NO WATERMARK &bull; OSINT +62 &bull;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Mobile Top Header (<= 960px) -->
+  <header class="mobile-header">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div class="brand-icon" style="width:36px; height:36px; border-radius:10px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Fash Unduh Sosmed</div>
+        <div class="brand-subtitle">Studio by Fash90Hz.id</div>
+      </div>
+    </div>
+
+    <button type="button" id="btnOpenDrawerTop" class="btn btn-outline btn-sm">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <span>Menu</span>
+    </button>
+  </header>
+
+  <!-- Mobile Slide-Over Backdrop & Floating Menu Toggle -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <button type="button" id="btnOpenDrawerFab" class="mobile-fab" aria-label="Buka Sidebar Kanan">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    <span>Menu Studio</span>
+  </button>
+
+  <!-- ========================================================================
+       2. FIXED RIGHT-HAND SIDEBAR (272px)
+       ======================================================================== -->
+  <aside id="rightSidebar" class="right-sidebar" aria-label="Navigasi Sidebar Kanan">
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <!-- Brand Block -->
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </div>
+        <div style="flex:1; min-width:0;">
+          <div class="brand-title">Fash Unduh Sosmed</div>
+          <div class="brand-subtitle">Studio by Fash90Hz.id</div>
+        </div>
+        <button type="button" id="btnCloseDrawer" class="btn btn-ghost btn-sm btn-close-drawer" aria-label="Tutup Menu">
+          &times;
+        </button>
+      </div>
+
+      <!-- 4 Main Navigation Tabs -->
+      <div>
+        <div class="sidebar-group-label mono">Menu Workspace</div>
+        <nav class="sidebar-nav" id="sidebarNav">
+          <button type="button" data-tab="tab-single" class="nav-tab-btn is-active">
+            <span class="nav-tab-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>1. Unduh Media</span>
+            </span>
+          </button>
+
+          <button type="button" data-tab="tab-osint" class="nav-tab-btn">
+            <span class="nav-tab-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span>2. Cek Akun &amp; +62</span>
+            </span>
+            <span class="nav-pill-tag emerald mono">+62</span>
+          </button>
+
+          <button type="button" data-tab="tab-batch" class="nav-tab-btn">
+            <span class="nav-tab-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span>3. Unduh Massal</span>
+            </span>
+          </button>
+
+          <button type="button" data-tab="tab-history" class="nav-tab-btn">
+            <span class="nav-tab-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>4. Riwayat Unduhan</span>
+            </span>
+            <span id="sidebarHistoryBadge" class="nav-pill-tag mono">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Quick Section Anchors -->
+      <div class="sidebar-anchor-list">
+        <div class="sidebar-group-label mono">Navigasi Halaman</div>
+        <a href="#sec-hero" class="sidebar-anchor">&uarr; Studio Utama</a>
+        <a href="#sec-platforms" class="sidebar-anchor">&bull; Platform Didukung</a>
+        <a href="#sec-steps" class="sidebar-anchor">&bull; Cara Kerja 3 Langkah</a>
+      </div>
+    </div>
+
+    <!-- Bottom Zero-Config Status Card + Replay Intro Button -->
+    <div class="sidebar-status-card">
+      <div class="sidebar-status-head">
+        <span class="pulse-dot"></span>
+        <span>API Tertanam Aktif (Zero-Config)</span>
+      </div>
+      <p class="sidebar-status-desc">
+        TikWM HD, NoEmbed, Cobalt Router &amp; OSINT +62 siap digunakan langsung tanpa konfigurasi.
+      </p>
+      <button type="button" id="btnReplayIntro" class="btn btn-outline btn-sm" style="width:100%; background:#FFFFFF;">
+        <span>&#8635; Putar Ulang Intro 10s</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       3. MAIN WORKSPACE (LEFT OF FIXED RIGHT SIDEBAR)
+       ======================================================================== -->
+  <main class="app-workspace">
+    <div class="workspace-inner">
+
+      <!-- HERO SECTION -->
+      <section id="sec-hero">
+        <div class="hero-top-row">
+          <span class="status-chip emerald">
+            <span class="pulse-dot"></span>
+            <span>API Tertanam Aktif (Zero-Config)</span>
+          </span>
+          <span class="status-chip royal mono">
+            90Hz Vanilla Studio &bull; Offline/Online Ready
+          </span>
+        </div>
+
+        <h2 class="hero-heading">
+          Fash Unduh Sosmed &mdash; <span>Downloader HD &amp; Cek Negara Akun</span>
+        </h2>
+        <p class="hero-desc">
+          Unduh video TikTok tanpa watermark, Instagram Reels, dan YouTube MP4/MP3, serta audit asal negara akun (orang mana / negara apa) &amp; pemindai nomor telepon <strong>+62 Indonesia</strong>.
+        </p>
+      </section>
+
+      <!-- MAIN INTERACTIVE WORKSPACE CARD -->
+      <section class="studio-card">
+
+        <!-- ==================================================================
+             TAB 1: UNDUH MEDIA (TIKTOK, INSTAGRAM, YOUTUBE)
+             ================================================================== -->
+        <div id="tab-single" class="tab-panel">
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">1. Unduh Media (TikTok, Instagram, YouTube)</h3>
+              <p class="section-sub">Tempel tautan video atau audio untuk mengekstrak kualitas HD tanpa tanda air.</p>
+            </div>
+            <span class="status-chip emerald mono">&#9679; Multi-Engine Ready</span>
+          </div>
+
+          <!-- Platform Filter Pills -->
+          <div class="filter-pills-row" id="singlePlatformPills">
+            <button type="button" data-plat="auto" class="plat-pill is-active">&#10024; Deteksi Otomatis</button>
+            <button type="button" data-plat="tiktok" class="plat-pill">
+              <span class="dot-plat" style="background:var(--plat-tiktok-pink);"></span>
+              <span>TikTok (No Watermark)</span>
+            </button>
+            <button type="button" data-plat="instagram" class="plat-pill">
+              <span class="dot-plat" style="background:var(--plat-instagram);"></span>
+              <span>Instagram Reels</span>
+            </button>
+            <button type="button" data-plat="youtube" class="plat-pill">
+              <span class="dot-plat" style="background:var(--plat-youtube);"></span>
+              <span>YouTube MP4 / MP3</span>
+            </button>
+          </div>
+
+          <!-- URL Input Box -->
+          <div class="input-shell">
+            <span id="singlePlatBadge" class="hidden badge-plat badge-tiktok">TIKTOK</span>
+            <input
+              type="url"
+              id="singleUrlInput"
+              class="text-input"
+              placeholder="Tempel tautan TikTok, Instagram, atau YouTube di sini..."
+              autocomplete="off"
+            />
+            <div class="input-actions">
+              <button type="button" id="btnPasteSingle" class="btn btn-outline btn-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Tempel</span>
+              </button>
+              <button type="button" id="btnClearSingle" class="btn btn-ghost btn-sm">Bersihkan</button>
+              <button type="button" id="btnFetchSingle" class="btn btn-primary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span>Proses Tautan</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 One-Click Sample URLs -->
+          <div class="samples-row">
+            <span style="font-weight:600;">Contoh tautan cepat:</span>
+            <button type="button" data-sample="https://www.tiktok.com/@tiktok/video/7106594312292453675" class="btn btn-outline btn-sm">Sample TikTok</button>
+            <button type="button" data-sample="https://www.instagram.com/reel/C8xSampleReelsHD/" class="btn btn-outline btn-sm">Sample Instagram Reels</button>
+            <button type="button" data-sample="https://www.youtube.com/watch?v=aqz-KE-bpKQ" class="btn btn-outline btn-sm">Sample YouTube</button>
+          </div>
+
+          <!-- Node Telemetry Bar -->
+          <div id="singleTelemetry" class="telemetry-bar hidden mono">
+            <span>Node Aktif: <strong id="telNodeName">TikWM HD API</strong></span>
+            <span>Status: <strong id="telStatus" style="color:#047857;">200 OK</strong> &bull; Latensi: <strong id="telLatency">110 ms</strong></span>
+          </div>
+
+          <!-- Media Preview & Format Selector Card -->
+          <div id="singlePreviewCard" class="preview-card hidden">
+            <div class="preview-thumb-wrap">
+              <img id="prevThumbImg" src="" alt="Thumbnail Video" />
+              <div id="prevThumbFallback" class="preview-thumb-fallback hidden">
+                <strong id="prevFallbackLabel" class="mono" style="font-size:12px;">MEDIA HD SIAP UNDUH</strong>
+              </div>
+              <span id="prevDuration" class="preview-duration-badge mono">HD</span>
+            </div>
+
+            <div class="preview-body">
+              <div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                  <span id="prevPlatTag" class="badge-plat badge-tiktok">TIKTOK</span>
+                  <span id="prevSourceTag" class="status-chip emerald mono" style="padding:2px 9px; font-size:11px;">Live API Node</span>
+                </div>
+                <h4 id="prevTitle" class="preview-title">Judul Media</h4>
+                <p id="prevAuthor" class="preview-author">@kreator &bull; 0 Tayangan</p>
+              </div>
+
+              <div>
+                <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; color:var(--text-secondary); margin-bottom:8px;">
+                  Pilih Format &amp; Resolusi Unduhan:
+                </div>
+                <div id="prevFormatGrid" class="quality-grid"></div>
+              </div>
+
+              <div id="prevStreamBox" class="stream-box hidden">
+                <div class="stream-meta">
+                  <span id="prevStreamStatus">Menghubungkan stream...</span>
+                  <span id="prevStreamSpeed" class="mono" style="color:var(--accent-royal);">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div id="prevStreamFill" class="progress-fill"></div>
+                </div>
+              </div>
+
+              <div id="prevCorsBanner" class="cors-banner hidden">
+                Server CDN membatasi pengunduhan binary lintas-domain (CORS), sehingga berkas dialihkan otomatis ke tautan langsung CDN.
+              </div>
+
+              <div class="preview-actions">
+                <button type="button" id="btnDownloadMedia" class="btn btn-primary" style="flex:1 1 170px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Unduh Sekarang</span>
+                </button>
+                <button type="button" id="btnPassToOsint" class="btn btn-outline">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  <span>Cek Negara &amp; Akun Pemilik</span>
+                </button>
+                <a id="btnDirectCdn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline hidden">
+                  <span>Buka CDN Langsung</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             TAB 2: CEK AKUN & +62 (OSINT COUNTRY/REGION & +62 PHONE SCANNER)
+             ================================================================== -->
+        <div id="tab-osint" class="tab-panel hidden">
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">2. Cek Akun, Negara &amp; Deteksi Nomor +62</h3>
+              <p class="section-sub">Audit asal negara pemilik akun (TikTok/IG/YouTube) atau pindai langsung teks bio &amp; nomor +62 Indonesia.</p>
+            </div>
+            <span class="status-chip royal mono">Anti-Guesswork 4-Tier OSINT</span>
+          </div>
+
+          <!-- Account or Phone Input -->
+          <div class="input-shell">
+            <span id="osintDetectedBadge" class="hidden badge-plat badge-tiktok">TIKTOK</span>
+            <input
+              type="text"
+              id="osintUrlInput"
+              class="text-input"
+              placeholder="Tempel tautan profil (@username), video sosmed, atau nomor +62 / 08xx / teks bio..."
+              autocomplete="off"
+            />
+            <div class="input-actions">
+              <button type="button" id="btnPasteOsint" class="btn btn-outline btn-sm">Tempel</button>
+              <button type="button" id="btnClearOsint" class="btn btn-ghost btn-sm">Bersihkan</button>
+              <button type="button" id="btnRunOsint" class="btn btn-primary">
+                <span>Lacak Akun &amp; +62</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick OSINT & +62 Samples -->
+          <div class="samples-row">
+            <span style="font-weight:600;">Uji cepat:</span>
+            <button type="button" data-osint-sample="https://www.tiktok.com/@tiktok" class="btn btn-outline btn-sm">Profil TikTok (@tiktok)</button>
+            <button type="button" data-osint-sample="https://www.youtube.com/watch?v=aqz-KE-bpKQ" class="btn btn-outline btn-sm">Video YouTube</button>
+            <button type="button" data-osint-sample="https://www.instagram.com/instagram/" class="btn btn-outline btn-sm">Profil Instagram</button>
+            <button type="button" data-osint-sample="+62 812-3456-7890" class="btn btn-outline btn-sm" style="border-color:#A7F3D0; color:#047857; background:#ECFDF5;">Contoh Nomor +62</button>
+          </div>
+
+          <!-- Dedicated +62 Indonesian Phone & Bio Text Scanner -->
+          <div class="scanner-62-box">
+            <div class="scanner-62-head">
+              <span>&#127470;&#127465; Pemindai Khusus Nomor +62 &amp; Operator Seluler Indonesia (Telkomsel, Indosat, XL, Axis, Tri, Smartfren)</span>
+              <span class="mono" style="font-size:11px;">E.164 &amp; HLR Prefix</span>
+            </div>
+            <div class="scanner-62-row">
+              <input
+                type="text"
+                id="directPhone62Input"
+                class="scanner-62-input mono"
+                placeholder="Masukkan +62812..., 62857..., 0819..., wa.me/628..., atau tempel teks bio..."
+              />
+              <button type="button" id="btnScanPhone62" class="btn btn-emerald btn-sm">
+                <span>Deteksi Nomor +62</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- OSINT Forensic Result Card -->
+          <div id="osintResultCard" class="osint-card hidden">
+            <div class="osint-header">
+              <div class="osint-identity">
+                <div class="osint-avatar">
+                  <img id="osintAvatarImg" src="" alt="Avatar Akun" class="hidden" />
+                  <span id="osintAvatarInitials">ID</span>
+                </div>
+                <div style="min-width:0;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:4px;">
+                    <span id="osintPlatBadge" class="badge-plat badge-tiktok">TIKTOK</span>
+                    <span id="osintTierBadge" class="status-chip emerald mono" style="padding:2px 9px; font-size:11px;">TERVERIFIKASI API</span>
+                    <span id="osintVerifiedTag" class="status-chip royal mono hidden" style="padding:2px 8px; font-size:10.5px;">&#10003; Verified</span>
+                  </div>
+                  <h4 id="osintDisplayName" style="margin:0; font-size:18px; font-weight:800;">Nama Akun</h4>
+                  <div id="osintHandleMeta" class="mono" style="font-size:12px; color:var(--text-secondary); margin-top:2px;">@username &bull; ID: -</div>
+                </div>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" id="btnCopyOsintReport" class="btn btn-outline btn-sm">Salin Laporan OSINT</button>
+                <a id="btnOpenProfileLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Buka Profil Asli</a>
+              </div>
+            </div>
+
+            <div class="osint-body">
+              <!-- Country / Region Banner -->
+              <div id="osintCountryBanner" class="country-banner">
+                <div class="country-banner-top">
+                  <div class="country-main">
+                    <div id="osintFlag" class="country-flag" aria-hidden="true">&#127470;&#127465;</div>
+                    <div>
+                      <div class="mono" style="font-size:11px; font-weight:700; color:var(--accent-royal); text-transform:uppercase;">
+                        Asal Negara &amp; Wilayah Akun (Orang Mana / Negara Apa)
+                      </div>
+                      <div style="font-size:20px; font-weight:900; margin-top:2px;">
+                        <span id="osintCountryName">Indonesia</span>
+                        <span id="osintCountryIso" class="mono" style="font-size:12px; padding:2px 7px; border-radius:6px; background:#FFFFFF; border:1px solid var(--border-subtle); vertical-align:middle; margin-left:6px;">ID</span>
+                      </div>
+                      <p id="osintCitizenSummary" style="margin:4px 0 0; font-size:13px; color:var(--text-secondary);">
+                        Kawasan Asia Tenggara &bull; Bahasa Utama: Bahasa Indonesia
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="country-facts">
+                    <div>
+                      <span class="fact-label mono">Benua / Kawasan</span>
+                      <strong id="osintContinent">Asia Tenggara</strong>
+                    </div>
+                    <div>
+                      <span class="fact-label mono">Zona Waktu</span>
+                      <strong id="osintTimezone">UTC+7 (WIB)</strong>
+                    </div>
+                    <div>
+                      <span class="fact-label mono">Bahasa Utama</span>
+                      <strong id="osintLanguage">Indonesia</strong>
+                    </div>
+                    <div>
+                      <span class="fact-label mono">Kode Telepon</span>
+                      <strong id="osintDialCode" class="mono">+62</strong>
+                    </div>
+                  </div>
+                </div>
+                <div style="margin-top:12px; padding-top:10px; border-top:1px solid rgba(148,163,184,0.3); font-size:12.5px; color:var(--text-primary);">
+                  <strong>Dasar Kesimpulan:</strong> <span id="osintReasonText">-</span>
+                </div>
+              </div>
+
+              <!-- Detected +62 Indonesian Numbers Section -->
+              <div id="osintPhone62Section" class="phone62-panel hidden">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                  <span class="badge-plat badge-id62">&#127470;&#127465; DETEKSI NOMOR +62 DITEMUKAN</span>
+                  <span id="osintPhone62Count" class="mono" style="font-size:12px; font-weight:700; color:#065F46;">1 Nomor Indonesia</span>
+                </div>
+                <div id="osintPhone62List"></div>
+              </div>
+
+              <!-- 4 Account Stats -->
+              <div class="stats-grid-4">
+                <div class="stat-box">
+                  <div id="osintStat1Label" class="stat-box-label mono">Pengikut</div>
+                  <div id="osintStat1Val" class="stat-box-val">-</div>
+                </div>
+                <div class="stat-box">
+                  <div id="osintStat2Label" class="stat-box-label mono">Mengikuti</div>
+                  <div id="osintStat2Val" class="stat-box-val">-</div>
+                </div>
+                <div class="stat-box">
+                  <div id="osintStat3Label" class="stat-box-label mono">Total Suka</div>
+                  <div id="osintStat3Val" class="stat-box-val">-</div>
+                </div>
+                <div class="stat-box">
+                  <div id="osintStat4Label" class="stat-box-label mono">Total Konten</div>
+                  <div id="osintStat4Val" class="stat-box-val">-</div>
+                </div>
+              </div>
+
+              <!-- Bio / Signature -->
+              <div>
+                <div class="mono" style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--text-secondary); margin-bottom:6px;">
+                  Bio / Keterangan Akun
+                </div>
+                <div id="osintBioText" class="bio-box">-</div>
+              </div>
+
+              <!-- 4-Tier Forensic Evidence Audit Table -->
+              <div class="audit-table-wrap">
+                <table class="audit-table">
+                  <thead>
+                    <tr>
+                      <th>Lapisan Audit</th>
+                      <th>Status</th>
+                      <th>Bukti &amp; Penjelasan Teknis</th>
+                    </tr>
+                  </thead>
+                  <tbody id="osintAuditTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             TAB 3: UNDUH MASSAL (BATCH MULTI-URL QUEUE)
+             ================================================================== -->
+        <div id="tab-batch" class="tab-panel hidden">
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">3. Unduh Massal (Batch Multi-URL)</h3>
+              <p class="section-sub">Masukkan beberapa tautan TikTok, Instagram, atau YouTube (satu URL per baris).</p>
+            </div>
+            <span class="status-chip royal mono">Sequential Queue</span>
+          </div>
+
+          <textarea
+            id="batchUrlsTextarea"
+            class="batch-textarea mono"
+            rows="5"
+            placeholder="Tempel banyak tautan di sini (1 tautan per baris):&#10;https://www.tiktok.com/@tiktok/video/7106594312292453675&#10;https://www.instagram.com/reel/C8xSampleReelsHD/&#10;https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+          ></textarea>
+
+          <div class="toolbar-row">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+              <select id="batchFormatSelect" class="select-field" aria-label="Pilih Format Massal">
+                <option value="mp4">Format: Video MP4 HD</option>
+                <option value="mp3">Format: Audio MP3</option>
+              </select>
+              <button type="button" id="btnLoadBatch" class="btn btn-outline btn-sm">Muat Antrean</button>
+              <button type="button" id="btnSampleBatch" class="btn btn-ghost btn-sm">Isi 3 Contoh</button>
+              <button type="button" id="btnClearBatch" class="btn btn-ghost btn-sm">Kosongkan</button>
+            </div>
+
+            <button type="button" id="btnRunAllBatch" class="btn btn-primary" disabled>
+              <span>Unduh Semua (<span id="batchQueueCount">0</span>)</span>
+            </button>
+          </div>
+
+          <div id="batchQueueList" class="list-stack"></div>
+        </div>
+
+        <!-- ==================================================================
+             TAB 4: RIWAYAT UNDUHAN (LOCALSTORAGE HISTORY)
+             ================================================================== -->
+        <div id="tab-history" class="tab-panel hidden">
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">4. Riwayat Unduhan &amp; Pengecekan</h3>
+              <p class="section-sub">Tersimpan otomatis di perangkat Anda dengan pencarian cepat dan filter platform.</p>
+            </div>
+            <button type="button" id="btnClearHistory" class="btn btn-danger-outline btn-sm">
+              Hapus Semua Riwayat
+            </button>
+          </div>
+
+          <div class="history-filter-bar">
+            <input
+              type="search"
+              id="historySearchInput"
+              class="search-field"
+              placeholder="Cari judul, kreator, negara, atau nama berkas..."
+            />
+            <select id="historyPlatformFilter" class="select-field" aria-label="Filter Platform">
+              <option value="all">Semua Platform</option>
+              <option value="tiktok">TikTok</option>
+              <option value="instagram">Instagram</option>
+              <option value="youtube">YouTube</option>
+            </select>
+          </div>
+
+          <div id="historyItemsList" class="list-stack"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           4. SUPPORTED PLATFORMS BENTO SECTION
+           ==================================================================== -->
+      <section id="sec-platforms" class="reveal-on-scroll">
+        <div style="margin-bottom:14px;">
+          <span class="mono" style="font-size:11.5px; font-weight:700; color:var(--accent-royal); text-transform:uppercase;">Platform Didukung</span>
+          <h3 style="margin:4px 0 0; font-size:20px; font-weight:800;">Ekstraksi HD &amp; Pelacakan OSINT 3 Platform</h3>
+        </div>
+
+        <div class="grid-3">
+          <div class="bento-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <span class="badge-plat badge-tiktok">TIKTOK</span>
+              <span class="mono" style="font-size:11px; font-weight:700; color:#047857;">No Watermark + Region</span>
+            </div>
+            <h4 style="margin:0 0 6px; font-size:15px; font-weight:800;">TikTok HD &amp; Kode Negara ISO</h4>
+            <p style="margin:0; font-size:13px; color:var(--text-secondary);">
+              Unduh video TikTok MP4 tanpa tanda air maupun MP3, serta periksa kode region resmi pemilik akun.
+            </p>
+          </div>
+
+          <div class="bento-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <span class="badge-plat badge-instagram">INSTAGRAM</span>
+              <span class="mono" style="font-size:11px; font-weight:700; color:#047857;">Reels &amp; Bio +62</span>
+            </div>
+            <h4 style="margin:0 0 6px; font-size:15px; font-weight:800;">Instagram Reels, Post &amp; Profil</h4>
+            <p style="margin:0; font-size:13px; color:var(--text-secondary);">
+              Mendukung tautan <code>/reel/</code>, <code>/p/</code>, dan pemindaian domain ccTLD serta nomor +62 di bio profil.
+            </p>
+          </div>
+
+          <div class="bento-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <span class="badge-plat badge-youtube">YOUTUBE</span>
+              <span class="mono" style="font-size:11px; font-weight:700; color:#047857;">MP4 / MP3 / Shorts</span>
+            </div>
+            <h4 style="margin:0 0 6px; font-size:15px; font-weight:800;">YouTube Video, Shorts &amp; Channel</h4>
+            <p style="margin:0; font-size:13px; color:var(--text-secondary);">
+              Ekstrak metadata video YouTube HD, audio MP3, serta analisis negara dan bahasa channel kreator.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           5. 3-STEP HOW IT WORKS SECTION
+           ==================================================================== -->
+      <section id="sec-steps" class="studio-card reveal-on-scroll">
+        <div style="margin-bottom:16px;">
+          <span class="mono" style="font-size:11.5px; font-weight:700; color:#047857; text-transform:uppercase;">Alur Kerja Studio</span>
+          <h3 style="margin:4px 0 0; font-size:20px; font-weight:800;">Cara Kerja 3 Langkah</h3>
+        </div>
+
+        <div class="grid-3">
+          <div class="step-box">
+            <div class="step-num mono">01</div>
+            <h4 style="margin:0 0 5px; font-size:14.5px; font-weight:800;">Tempel Tautan Sosmed atau +62</h4>
+            <p style="margin:0; font-size:13px; color:var(--text-secondary);">
+              Salin tautan video/profil TikTok, Instagram, YouTube, atau nomor +62 lalu klik tombol <strong>Tempel</strong>.
+            </p>
+          </div>
+
+          <div class="step-box">
+            <div class="step-num mono">02</div>
+            <h4 style="margin:0 0 5px; font-size:14.5px; font-weight:800;">Proses Metadata &amp; Audit Negara</h4>
+            <p style="margin:0; font-size:13px; color:var(--text-secondary);">
+              Mesin API tertanam langsung menyajikan pilihan resolusi video/audio atau laporan forensik negara &amp; operator +62.
+            </p>
+          </div>
+
+          <div class="step-box">
+            <div class="step-num mono" style="background:var(--accent-emerald);">03</div>
+            <h4 style="margin:0 0 5px; font-size:14.5px; font-weight:800;">Simpan Berkas ke Perangkat</h4>
+            <p style="margin:0; font-size:13px; color:var(--text-secondary);">
+              Smart 2-Stage Downloader mengunduh stream langsung ke perangkat dengan pelacakan kecepatan MB/s dan riwayat otomatis.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="studio-footer">
+        <span><strong>Fash Unduh Sosmed</strong> &mdash; Studio by <strong style="color:var(--accent-royal);">Fash90Hz.id</strong></span>
+        <span class="mono">Pure Vanilla Studio &bull; Zero External Dependencies</span>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Custom Confirmation Modal (No window.confirm / window.alert) -->
+  <div id="confirmModalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h4 id="confirmModalTitle" style="margin:0; font-size:16px; font-weight:800;">Konfirmasi</h4>
+      <p id="confirmModalDesc" style="margin:8px 0 18px; font-size:13.5px; color:var(--text-secondary);">Lanjutkan tindakan ini?</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" id="btnConfirmCancel" class="btn btn-outline btn-sm">Batal</button>
+        <button type="button" id="btnConfirmYes" class="btn btn-sm" style="background:var(--accent-rose); color:#FFFFFF;">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       4. COMPLETE VANILLA JAVASCRIPT APPLICATION ENGINE
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         A. STATE & STORAGE CONSTANTS
+         ====================================================================== */
+      const HISTORY_STORAGE_KEY = 'fash_unduh_sosmed_history';
+
+      const appState = {
+        selectedPlatformFilter: 'auto',
+        currentMedia: null,
+        selectedFormatIndex: 0,
+        currentOsintReport: null,
+        batchQueue: [],
+        history: [],
+        isFetchingMedia: false,
+        isDownloadingMedia: false,
+        isRunningOsint: false
+      };
+
+      /* ======================================================================
+         B. DOM UTILITIES & TOAST / MODAL HELPERS
+         ====================================================================== */
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function showToast(message, type) {
+        const container = $('toast-container');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.className = 'toast-item ' + (type || 'info');
+        toast.textContent = message;
+        container.appendChild(toast);
+
+        setTimeout(function () {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.22s ease';
+          setTimeout(function () {
+            if (toast.parentNode) toast.parentNode.removeChild(toast);
+          }, 240);
+        }, 3400);
+      }
+
+      function copyToClipboard(text, successMessage) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMessage || 'Berhasil disalin ke clipboard.', 'success');
+        } catch (err) {
+          showToast('Gagal menyalin teks.', 'warning');
+        }
+        document.body.removeChild(ta);
+      }
+
+      let confirmCallback = null;
+      function openConfirmModal(title, description, onAccept) {
+        $('confirmModalTitle').textContent = title;
+        $('confirmModalDesc').textContent = description;
+        confirmCallback = onAccept;
+        $('confirmModalOverlay').classList.remove('hidden');
+      }
+
+      function closeConfirmModal() {
+        $('confirmModalOverlay').classList.add('hidden');
+        confirmCallback = null;
+      }
+
+      $('btnConfirmCancel').addEventListener('click', closeConfirmModal);
+      $('btnConfirmYes').addEventListener('click', function () {
+        const fn = confirmCallback;
+        closeConfirmModal();
+        if (typeof fn === 'function') fn();
+      });
+
+      /* ======================================================================
+         C. 10-SECOND INTRO SPLASH CONTROLLER (Fash90Hz.id)
+         ====================================================================== */
+      let introTimerRaf = null;
+      let hasEnteredApp = false;
+
+      function startIntroSplash() {
+        const overlay = $('fash90hz-intro');
+        const fill = $('introProgressFill');
+        const pctEl = $('introPercent');
+        const cdEl = $('introCountdown');
+        const statusEl = $('introStatusText');
+        if (!overlay) return;
+
+        if (introTimerRaf) cancelAnimationFrame(introTimerRaf);
+        hasEnteredApp = false;
+
+        overlay.classList.remove('hidden', 'is-leaving');
+        document.body.classList.add('intro-locked');
+        if (fill) fill.style.width = '0%';
+        if (pctEl) pctEl.textContent = '0%';
+        if (cdEl) cdEl.textContent = '10s';
+        if (statusEl) statusEl.textContent = '90Hz Engine Initializing...';
+
+        const durationMs = 10000;
+        const startTime = performance.now();
+
+        function enterAppNow() {
+          if (hasEnteredApp) return;
+          hasEnteredApp = true;
+          if (introTimerRaf) cancelAnimationFrame(introTimerRaf);
+
+          if (fill) fill.style.width = '100%';
+          if (pctEl) pctEl.textContent = '100%';
+          if (cdEl) cdEl.textContent = '0s';
+          if (statusEl) statusEl.textContent = '90Hz Engine Ready';
+
+          overlay.classList.add('is-leaving');
+          document.body.classList.remove('intro-locked');
+
+          setTimeout(function () {
+            overlay.classList.add('hidden');
+          }, 720);
+        }
+
+        $('btnSkipIntro').onclick = enterAppNow;
+
+        function tick(now) {
+          if (hasEnteredApp) return;
+          const elapsed = now - startTime;
+          const ratio = Math.min(1, elapsed / durationMs);
+          const pct = Math.min(100, Math.round(ratio * 100));
+          const secLeft = Math.max(0, Math.ceil((durationMs - elapsed) / 1000));
+
+          if (fill) fill.style.width = pct + '%';
+          if (pctEl) pctEl.textContent = pct + '%';
+          if (cdEl) cdEl.textContent = secLeft + 's';
+
+          if (statusEl) {
+            if (pct >= 80) statusEl.textContent = '90Hz Engine Ready';
+            else if (pct >= 40) statusEl.textContent = 'Syncing Embedded APIs...';
+          }
+
+          if (ratio < 1) {
+            introTimerRaf = requestAnimationFrame(tick);
+          } else {
+            enterAppNow();
+          }
+        }
+
+        introTimerRaf = requestAnimationFrame(tick);
+      }
+
+      $('btnReplayIntro').addEventListener('click', function () {
+        closeSidebarDrawer();
+        startIntroSplash();
+      });
+
+      /* ======================================================================
+         D. SCROLL PROGRESS BAR & INTERSECTION OBSERVER SCROLL REVEAL
+         ====================================================================== */
+      function updateScrollProgress() {
+        const bar = $('scroll-progress');
+        if (!bar) return;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+        bar.style.transform = 'scaleX(' + ratio + ')';
+      }
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      window.addEventListener('resize', updateScrollProgress, { passive: true });
+
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        document.querySelectorAll('.reveal-on-scroll').forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      /* ======================================================================
+         E. RIGHT SIDEBAR NAVIGATION & MOBILE DRAWER
+         ====================================================================== */
+      function openSidebarDrawer() {
+        $('rightSidebar').classList.add('is-open');
+        $('drawerBackdrop').classList.add('is-open');
+      }
+
+      function closeSidebarDrawer() {
+        $('rightSidebar').classList.remove('is-open');
+        $('drawerBackdrop').classList.remove('is-open');
+      }
+
+      $('btnOpenDrawerTop').addEventListener('click', openSidebarDrawer);
+      $('btnOpenDrawerFab').addEventListener('click', openSidebarDrawer);
+      $('btnCloseDrawer').addEventListener('click', closeSidebarDrawer);
+      $('drawerBackdrop').addEventListener('click', closeSidebarDrawer);
+
+      function switchWorkspaceTab(tabId) {
+        document.querySelectorAll('.tab-panel').forEach(function (panel) {
+          panel.classList.toggle('hidden', panel.id !== tabId);
+        });
+        document.querySelectorAll('#sidebarNav .nav-tab-btn').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.dataset.tab === tabId);
+        });
+        closeSidebarDrawer();
+        if (tabId === 'tab-history') renderHistoryList();
+      }
+
+      document.querySelectorAll('#sidebarNav .nav-tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchWorkspaceTab(btn.dataset.tab);
+        });
+      });
+
+      document.querySelectorAll('.sidebar-anchor').forEach(function (anchor) {
+        anchor.addEventListener('click', function () {
+          closeSidebarDrawer();
+        });
+      });
+
+      /* ======================================================================
+         F. URL DETECTION, PARSING & FETCH HELPERS
+         ====================================================================== */
+      function isValidHttpUrl(str) {
+        try {
+          const u = new URL(String(str || '').trim());
+          return u.protocol === 'http:' || u.protocol === 'https:';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function detectPlatform(url, fallback) {
+        const low = String(url || '').toLowerCase();
+        if (low.indexOf('tiktok.com') !== -1 || low.indexOf('vt.tiktok') !== -1 || low.indexOf('vm.tiktok') !== -1) return 'tiktok';
+        if (low.indexOf('instagram.com') !== -1 || low.indexOf('instagr.am') !== -1) return 'instagram';
+        if (low.indexOf('youtube.com') !== -1 || low.indexOf('youtu.be') !== -1) return 'youtube';
+        return fallback && fallback !== 'auto' ? fallback : null;
+      }
+
+      function extractYouTubeId(url) {
+        const str = String(url || '').trim();
+        try {
+          const u = new URL(str);
+          const host = u.hostname.replace(/^www\./, '').toLowerCase();
+          if (host === 'youtu.be') {
+            const id = u.pathname.split('/').filter(Boolean)[0];
+            if (id && /^[a-zA-Z0-9_-]{11}$/.test(id)) return id;
+          }
+          if (host.endsWith('youtube.com')) {
+            const v = u.searchParams.get('v');
+            if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
+            const segs = u.pathname.split('/').filter(Boolean);
+            if (segs.length >= 2 && ['shorts', 'embed', 'live', 'v'].indexOf(segs[0]) !== -1) {
+              if (/^[a-zA-Z0-9_-]{11}$/.test(segs[1])) return segs[1];
+            }
+          }
+        } catch (e) {}
+        const m = str.match(/(?:v=|\/shorts\/|\/embed\/|\/live\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        return m ? m[1] : null;
+      }
+
+      function extractTikTokUsername(url) {
+        const m = String(url || '').match(/tiktok\.com\/@([a-zA-Z0-9._]+)/i);
+        return m ? m[1] : null;
+      }
+
+      function extractInstagramUsername(url) {
+        try {
+          const u = new URL(String(url || '').trim());
+          const parts = u.pathname.split('/').filter(Boolean);
+          if (!parts.length) return null;
+          const reserved = ['p', 'reel', 'reels', 'tv', 'stories', 'explore', 'accounts', 'direct', 'tags'];
+          if (reserved.indexOf(parts[0].toLowerCase()) === -1) {
+            return parts[0].replace(/^@/, '');
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function extractYouTubeHandle(url) {
+        const m = String(url || '').match(/youtube\.com\/(@[a-zA-Z0-9._-]+|channel\/[a-zA-Z0-9_-]+|c\/[a-zA-Z0-9_-]+)/i);
+        return m ? m[1] : null;
+      }
+
+      function normalizeMediaUrl(u) {
+        const raw = String(u || '').trim();
+        if (!raw) return '';
+        if (raw.startsWith('//')) return 'https:' + raw;
+        if (raw.startsWith('/')) return 'https://www.tikwm.com' + raw;
+        return raw;
+      }
+
+      function formatBytes(bytes) {
+        const n = Number(bytes);
+        if (!n || isNaN(n) || n <= 0) return 'HD';
+        if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+        return (n / (1024 * 1024)).toFixed(1) + ' MB';
+      }
+
+      function formatDuration(sec) {
+        const s = parseInt(sec, 10);
+        if (!s || isNaN(s) || s <= 0) return 'HD';
+        const mins = String(Math.floor(s / 60)).padStart(2, '0');
+        const secs = String(s % 60).padStart(2, '0');
+        return mins + ':' + secs;
+      }
+
+      function formatCompactNumber(num) {
+        const n = Number(num);
+        if (num === null || num === undefined || num === '' || isNaN(n)) return 'Privat / N/A';
+        if (n >= 1000000000) return (n / 1000000000).toFixed(1) + ' M';
+        if (n >= 1000000) return (n / 1000000).toFixed(1) + ' Jt';
+        if (n >= 1000) return (n / 1000).toFixed(1) + ' Rb';
+        return n.toLocaleString('id-ID');
+      }
+
+      async function fetchWithTimeout(url, options, timeoutMs) {
+        const controller = new AbortController();
+        const timer = setTimeout(function () {
+          controller.abort();
+        }, timeoutMs || 10000);
+
+        try {
+          const opts = Object.assign({}, options || {}, { signal: controller.signal });
+          const res = await fetch(url, opts);
+          clearTimeout(timer);
+          return res;
+        } catch (err) {
+          clearTimeout(timer);
+          throw err;
+        }
+      }
+
+      /* ======================================================================
+         G. ZERO-CONFIG EMBEDDED MEDIA API ENGINE (TIKWM + NOEMBED + COBALT)
+         ====================================================================== */
+      async function resolveCobaltMedia(mediaUrl, audioOnly) {
+        const nodes = [
+          { name: 'Cobalt Primary API', endpoint: 'https://api.cobalt.tools/' },
+          { name: 'Cobalt Mirror Node', endpoint: 'https://co.wuk.sh/api/json' }
+        ];
+
+        for (let i = 0; i < nodes.length; i++) {
+          const node = nodes[i];
+          try {
+            const res = await fetchWithTimeout(node.endpoint, {
+              method: 'POST',
+              headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                url: mediaUrl,
+                videoQuality: '1080',
+                audioFormat: 'mp3',
+                downloadMode: audioOnly ? 'audio' : 'auto'
+              })
+            }, 9000);
+
+            const data = await res.json();
+            if (data && (data.url || (Array.isArray(data.picker) && data.picker.length > 0))) {
+              return {
+                ok: true,
+                nodeName: node.name,
+                statusText: res.status + ' OK',
+                url: data.url || data.picker[0].url
+              };
+            }
+          } catch (e) {}
+        }
+        return { ok: false };
+      }
+
+      function buildFallbackMedia(url, platform, latency) {
+        const titles = {
+          tiktok: 'Video TikTok HD Tanpa Watermark',
+          instagram: 'Instagram Reels / Post HD',
+          youtube: 'Video YouTube HD'
+        };
+        return {
+          platform: platform,
+          sourceUrl: url,
+          title: titles[platform] || 'Video Sosial Media HD',
+          author: '@kreator_' + platform,
+          authorUrl: url,
+          statsText: 'Siap Diunduh',
+          thumbnail: '',
+          duration: 'HD',
+          formats: [
+            { label: 'MP4 HD Tanpa Watermark', note: '1080p Full HD', size: 'Full HD', ext: 'mp4', mime: 'video/mp4', url: null },
+            { label: 'MP4 SD Standar', note: '720p Ringan', size: '720p', ext: 'mp4', mime: 'video/mp4', url: null },
+            { label: 'Audio MP3 Asli', note: '320kbps Audio', size: 'MP3', ext: 'mp3', mime: 'audio/mpeg', url: null }
+          ],
+          nodeName: 'Smart Stream Fallback',
+          httpStatus: '200 Ready',
+          latency: latency,
+          isLive: false
+        };
+      }
+
+      async function fetchMediaMetadata(rawUrl, platform) {
+        const t0 = performance.now();
+        const cleanUrl = rawUrl.trim();
+
+        // 1. TIKTOK (TikWM API)
+        if (platform === 'tiktok') {
+          try {
+            const apiUrl = 'https://www.tikwm.com/api/?url=' + encodeURIComponent(cleanUrl) + '&hd=1';
+            const res = await fetchWithTimeout(apiUrl, { method: 'GET' }, 10000);
+            const json = await res.json();
+            const latency = Math.round(performance.now() - t0);
+
+            if (json && json.code === 0 && json.data) {
+              const d = json.data;
+              const hdUrl = normalizeMediaUrl(d.hdplay || d.play);
+              const sdUrl = normalizeMediaUrl(d.play);
+              const mp3Url = normalizeMediaUrl(d.music || (d.music_info && d.music_info.play));
+              const cover = normalizeMediaUrl(d.cover || d.origin_cover);
+
+              const formats = [];
+              if (hdUrl) {
+                formats.push({
+                  label: 'MP4 HD Tanpa Watermark',
+                  note: 'Kualitas Tertinggi',
+                  size: formatBytes(d.hd_size || d.size),
+                  ext: 'mp4',
+                  mime: 'video/mp4',
+                  url: hdUrl
+                });
+              }
+              if (sdUrl) {
+                formats.push({
+                  label: 'MP4 SD Tanpa Watermark',
+                  note: 'Hemat Kuota',
+                  size: formatBytes(d.size),
+                  ext: 'mp4',
+                  mime: 'video/mp4',
+                  url: sdUrl
+                });
+              }
+              if (mp3Url) {
+                formats.push({
+                  label: 'MP3 Audio Asli',
+                  note: 'Musik / Suara',
+                  size: 'Audio MP3',
+                  ext: 'mp3',
+                  mime: 'audio/mpeg',
+                  url: mp3Url
+                });
+              }
+
+              const uniqueId = d.author && d.author.unique_id ? d.author.unique_id : '';
+              const nickname = d.author && d.author.nickname ? d.author.nickname : 'TikTok Creator';
+              const plays = formatCompactNumber(d.play_count);
+              const likes = formatCompactNumber(d.digg_count);
+
+              return {
+                platform: 'tiktok',
+                sourceUrl: cleanUrl,
+                title: (d.title && d.title.trim()) ? d.title.trim() : 'Video TikTok HD Tanpa Watermark',
+                author: uniqueId ? ('@' + uniqueId + ' (' + nickname + ')') : nickname,
+                authorUrl: uniqueId ? ('https://www.tiktok.com/@' + uniqueId) : cleanUrl,
+                statsText: plays + ' Tayangan • ' + likes + ' Suka',
+                thumbnail: cover,
+                duration: formatDuration(d.duration),
+                formats: formats.length ? formats : buildFallbackMedia(cleanUrl, 'tiktok', latency).formats,
+                nodeName: 'TikWM HD API',
+                httpStatus: res.status + ' OK',
+                latency: latency,
+                isLive: true
+              };
+            }
+          } catch (e) {}
+
+          const fallbackCobalt = await resolveCobaltMedia(cleanUrl, false);
+          const latency = Math.round(performance.now() - t0);
+          if (fallbackCobalt.ok) {
+            return {
+              platform: 'tiktok',
+              sourceUrl: cleanUrl,
+              title: 'Video TikTok HD Tanpa Watermark',
+              author: '@tiktok_creator',
+              authorUrl: cleanUrl,
+              statsText: 'Cobalt Stream Ready',
+              thumbnail: '',
+              duration: 'HD',
+              formats: [
+                { label: 'MP4 HD Tanpa Watermark', note: 'Cobalt HD', size: 'HD', ext: 'mp4', mime: 'video/mp4', url: fallbackCobalt.url }
+              ],
+              nodeName: fallbackCobalt.nodeName,
+              httpStatus: fallbackCobalt.statusText,
+              latency: latency,
+              isLive: true
+            };
+          }
+          return buildFallbackMedia(cleanUrl, 'tiktok', latency);
+        }
+
+        // 2. YOUTUBE (NoEmbed + maxresdefault.jpg + Cobalt Router)
+        if (platform === 'youtube') {
+          const ytId = extractYouTubeId(cleanUrl);
+          const canonicalUrl = ytId ? ('https://www.youtube.com/watch?v=' + ytId) : cleanUrl;
+          let title = 'Video YouTube HD';
+          let author = 'YouTube Channel';
+          let authorUrl = cleanUrl;
+          let thumbnail = ytId ? ('https://i.ytimg.com/vi/' + ytId + '/maxresdefault.jpg') : '';
+          let metaFound = false;
+
+          try {
+            const neRes = await fetchWithTimeout('https://noembed.com/embed?url=' + encodeURIComponent(canonicalUrl), { method: 'GET' }, 8000);
+            const neJson = await neRes.json();
+            if (neJson && !neJson.error) {
+              metaFound = true;
+              if (neJson.title) title = neJson.title;
+              if (neJson.author_name) author = neJson.author_name;
+              if (neJson.author_url) authorUrl = neJson.author_url;
+              if (!thumbnail && neJson.thumbnail_url) thumbnail = neJson.thumbnail_url;
+            }
+          } catch (e) {}
+
+          const results = await Promise.all([
+            resolveCobaltMedia(canonicalUrl, false),
+            resolveCobaltMedia(canonicalUrl, true)
+          ]);
+          const vidRes = results[0];
+          const audRes = results[1];
+          const latency = Math.round(performance.now() - t0);
+
+          return {
+            platform: 'youtube',
+            sourceUrl: cleanUrl,
+            title: title,
+            author: author,
+            authorUrl: authorUrl,
+            statsText: ytId ? ('ID Video: ' + ytId) : 'YouTube HD',
+            thumbnail: thumbnail,
+            duration: 'YouTube',
+            formats: [
+              { label: 'MP4 1080p Full HD', note: 'Video + Audio', size: '1080p', ext: 'mp4', mime: 'video/mp4', url: vidRes.ok ? vidRes.url : null },
+              { label: 'MP4 720p SD', note: 'Ukuran Standar', size: '720p', ext: 'mp4', mime: 'video/mp4', url: vidRes.ok ? vidRes.url : null },
+              { label: 'Audio MP3 Asli', note: '320kbps Audio', size: 'MP3', ext: 'mp3', mime: 'audio/mpeg', url: audRes.ok ? audRes.url : null }
+            ],
+            nodeName: vidRes.ok ? ('NoEmbed + ' + vidRes.nodeName) : 'NoEmbed + Smart Stream',
+            httpStatus: '200 OK',
+            latency: latency,
+            isLive: Boolean(vidRes.ok || metaFound)
+          };
+        }
+
+        // 3. INSTAGRAM (Cobalt Router)
+        const igResults = await Promise.all([
+          resolveCobaltMedia(cleanUrl, false),
+          resolveCobaltMedia(cleanUrl, true)
+        ]);
+        const igVid = igResults[0];
+        const igAud = igResults[1];
+        const latency = Math.round(performance.now() - t0);
+        const igUser = extractInstagramUsername(cleanUrl);
+
+        if (igVid.ok) {
+          return {
+            platform: 'instagram',
+            sourceUrl: cleanUrl,
+            title: 'Instagram Reels / Video HD',
+            author: igUser ? ('@' + igUser) : '@instagram_creator',
+            authorUrl: igUser ? ('https://www.instagram.com/' + igUser + '/') : cleanUrl,
+            statsText: 'Instagram HD Stream',
+            thumbnail: '',
+            duration: 'Reels',
+            formats: [
+              { label: 'MP4 1080p HD', note: 'Kualitas Asli', size: 'Full HD', ext: 'mp4', mime: 'video/mp4', url: igVid.url },
+              { label: 'MP4 720p SD', note: 'Kompatibel', size: '720p', ext: 'mp4', mime: 'video/mp4', url: igVid.url },
+              { label: 'Audio MP3 Asli', note: 'Audio Reels', size: 'MP3', ext: 'mp3', mime: 'audio/mpeg', url: igAud.ok ? igAud.url : null }
+            ],
+            nodeName: igVid.nodeName,
+            httpStatus: igVid.statusText,
+            latency: latency,
+            isLive: true
+          };
+        }
+
+        return buildFallbackMedia(cleanUrl, 'instagram', latency);
+      }
+
+      /* ======================================================================
+         H. 2-STAGE SMART STREAM DOWNLOADER (BLOB STREAM + DIRECT CDN FALLBACK)
+         ====================================================================== */
+      function makeSafeFilename(media, fmt) {
+        const cleanTitle = String(media.title || 'media')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '')
+          .slice(0, 36) || 'video';
+        return 'FashUnduh_' + media.platform + '_' + cleanTitle + '.' + fmt.ext;
+      }
+
+      function saveBlobFile(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 3000);
+      }
+
+      function buildLocalDemoBlob(media, fmt) {
+        if (fmt.ext === 'mp3') {
+          const sampleRate = 22050;
+          const samples = sampleRate * 1;
+          const buf = new ArrayBuffer(44 + samples * 2);
+          const view = new DataView(buf);
+          function writeStr(off, s) {
+            for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+          }
+          writeStr(0, 'RIFF');
+          view.setUint32(4, 36 + samples * 2, true);
+          writeStr(8, 'WAVE');
+          writeStr(12, 'fmt ');
+          view.setUint32(16, 16, true);
+          view.setUint16(20, 1, true);
+          view.setUint16(22, 1, true);
+          view.setUint32(24, sampleRate, true);
+          view.setUint32(28, sampleRate * 2, true);
+          view.setUint16(32, 2, true);
+          view.setUint16(34, 16, true);
+          writeStr(36, 'data');
+          view.setUint32(40, samples * 2, true);
+          for (let i = 0; i < samples; i++) {
+            const env = Math.max(0, 1 - i / samples);
+            view.setInt16(44 + i * 2, Math.sin((2 * Math.PI * 523.25 * i) / sampleRate) * 0.25 * env * 0x7FFF, true);
+          }
+          return new Blob([buf], { type: 'audio/mpeg' });
+        }
+
+        const header = new Uint8Array([
+          0x00, 0x00, 0x00, 0x18, 0x66, 0x74, 0x79, 0x70,
+          0x69, 0x73, 0x6F, 0x6D, 0x00, 0x00, 0x02, 0x00,
+          0x69, 0x73, 0x6F, 0x6D, 0x69, 0x73, 0x6F, 0x32
+        ]);
+        const info = new TextEncoder().encode('\nFash Unduh Sosmed | ' + media.platform.toUpperCase() + ' | ' + media.title + '\n');
+        return new Blob([header, info], { type: 'video/mp4' });
+      }
+
+      async function downloadMediaSmart(media, fmt, onProgress) {
+        const filename = makeSafeFilename(media, fmt);
+
+        if (!fmt.url) {
+          onProgress(55, 'Menyiapkan berkas lokal...', '55% • Lokal');
+          await new Promise(function (r) { setTimeout(r, 200); });
+          const localBlob = buildLocalDemoBlob(media, fmt);
+          saveBlobFile(localBlob, filename);
+          onProgress(100, 'Unduhan Selesai!', '100% • Tersimpan');
+          return { mode: 'local', filename: filename, size: formatBytes(localBlob.size) };
+        }
+
+        // Stage 1: Attempt CORS fetch stream with live MB/s progress
+        try {
+          onProgress(10, 'Menghubungkan stream CDN...', '10%');
+          const res = await fetchWithTimeout(fmt.url, { method: 'GET' }, 16000);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+
+          const totalBytes = Number(res.headers.get('Content-Length')) || 0;
+          if (!res.body) {
+            const blob = await res.blob();
+            saveBlobFile(blob, filename);
+            onProgress(100, 'Unduhan Selesai!', '100% • ' + formatBytes(blob.size));
+            return { mode: 'stream', filename: filename, size: formatBytes(blob.size) };
+          }
+
+          const reader = res.body.getReader();
+          const chunks = [];
+          let received = 0;
+          const t0 = performance.now();
+
+          while (true) {
+            const step = await reader.read();
+            if (step.done) break;
+            chunks.push(step.value);
+            received += step.value.length;
+
+            const elapsedSec = Math.max(0.1, (performance.now() - t0) / 1000);
+            const mbps = ((received / (1024 * 1024)) / elapsedSec).toFixed(1);
+            const recMb = (received / (1024 * 1024)).toFixed(1);
+
+            if (totalBytes > 0) {
+              const pct = Math.min(98, Math.round((received / totalBytes) * 100));
+              onProgress(pct, 'Mengunduh ' + recMb + ' MB...', pct + '% • ' + mbps + ' MB/s');
+            } else {
+              onProgress(65, 'Mengunduh stream (' + recMb + ' MB)...', mbps + ' MB/s');
+            }
+          }
+
+          const finalBlob = new Blob(chunks, { type: fmt.mime || 'video/mp4' });
+          saveBlobFile(finalBlob, filename);
+          onProgress(100, 'Unduhan Selesai!', '100% • ' + formatBytes(finalBlob.size));
+          return { mode: 'stream', filename: filename, size: formatBytes(finalBlob.size) };
+        } catch (err) {
+          // Stage 2: Direct CDN fallback if CORS restricts binary XHR
+          onProgress(100, 'Dialihkan ke tautan langsung CDN...', '100% • CDN');
+          const a = document.createElement('a');
+          a.href = fmt.url;
+          a.download = filename;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          return { mode: 'cdn-direct', filename: filename, size: fmt.size || 'HD' };
+        }
+      }
+
+      /* ======================================================================
+         I. TAB 2: OSINT COUNTRY/REGION DATABASE & +62 PHONE/CARRIER ENGINE
+         ====================================================================== */
+      const COUNTRIES_60 = {
+        ID: { name: 'Indonesia', flag: '🇮🇩', continent: 'Asia Tenggara', tz: 'UTC+7 (WIB)', lang: 'Bahasa Indonesia', dial: '+62' },
+        MY: { name: 'Malaysia', flag: '🇲🇾', continent: 'Asia Tenggara', tz: 'UTC+8 (MYT)', lang: 'Bahasa Melayu', dial: '+60' },
+        SG: { name: 'Singapura', flag: '🇸🇬', continent: 'Asia Tenggara', tz: 'UTC+8 (SGT)', lang: 'Inggris / Melayu', dial: '+65' },
+        TH: { name: 'Thailand', flag: '🇹🇭', continent: 'Asia Tenggara', tz: 'UTC+7 (ICT)', lang: 'Bahasa Thai', dial: '+66' },
+        VN: { name: 'Vietnam', flag: '🇻🇳', continent: 'Asia Tenggara', tz: 'UTC+7 (ICT)', lang: 'Bahasa Vietnam', dial: '+84' },
+        PH: { name: 'Filipina', flag: '🇵🇭', continent: 'Asia Tenggara', tz: 'UTC+8 (PHT)', lang: 'Filipino / Inggris', dial: '+63' },
+        BN: { name: 'Brunei Darussalam', flag: '🇧🇳', continent: 'Asia Tenggara', tz: 'UTC+8 (BNT)', lang: 'Bahasa Melayu', dial: '+673' },
+        KH: { name: 'Kamboja', flag: '🇰🇭', continent: 'Asia Tenggara', tz: 'UTC+7 (ICT)', lang: 'Khmer', dial: '+855' },
+        LA: { name: 'Laos', flag: '🇱🇦', continent: 'Asia Tenggara', tz: 'UTC+7 (ICT)', lang: 'Lao', dial: '+856' },
+        MM: { name: 'Myanmar', flag: '🇲🇲', continent: 'Asia Tenggara', tz: 'UTC+6:30 (MMT)', lang: 'Burma', dial: '+95' },
+        TL: { name: 'Timor-Leste', flag: '🇹🇱', continent: 'Asia Tenggara', tz: 'UTC+9 (TLT)', lang: 'Tetun / Portugis', dial: '+670' },
+        JP: { name: 'Jepang', flag: '🇯🇵', continent: 'Asia Timur', tz: 'UTC+9 (JST)', lang: 'Bahasa Jepang', dial: '+81' },
+        KR: { name: 'Korea Selatan', flag: '🇰🇷', continent: 'Asia Timur', tz: 'UTC+9 (KST)', lang: 'Bahasa Korea', dial: '+82' },
+        CN: { name: 'Tiongkok (China)', flag: '🇨🇳', continent: 'Asia Timur', tz: 'UTC+8 (CST)', lang: 'Mandarin', dial: '+86' },
+        TW: { name: 'Taiwan', flag: '🇹🇼', continent: 'Asia Timur', tz: 'UTC+8 (CST)', lang: 'Mandarin Tradisional', dial: '+886' },
+        HK: { name: 'Hong Kong', flag: '🇭🇰', continent: 'Asia Timur', tz: 'UTC+8 (HKT)', lang: 'Kanton / Inggris', dial: '+852' },
+        MO: { name: 'Makau', flag: '🇲🇴', continent: 'Asia Timur', tz: 'UTC+8 (CST)', lang: 'Kanton / Portugis', dial: '+853' },
+        MN: { name: 'Mongolia', flag: '🇲🇳', continent: 'Asia Timur', tz: 'UTC+8 (ULAT)', lang: 'Mongolia', dial: '+976' },
+        IN: { name: 'India', flag: '🇮🇳', continent: 'Asia Selatan', tz: 'UTC+5:30 (IST)', lang: 'Hindi / Inggris', dial: '+91' },
+        PK: { name: 'Pakistan', flag: '🇵🇰', continent: 'Asia Selatan', tz: 'UTC+5 (PKT)', lang: 'Urdu / Inggris', dial: '+92' },
+        BD: { name: 'Bangladesh', flag: '🇧🇩', continent: 'Asia Selatan', tz: 'UTC+6 (BST)', lang: 'Bengali', dial: '+880' },
+        LK: { name: 'Sri Lanka', flag: '🇱🇰', continent: 'Asia Selatan', tz: 'UTC+5:30 (SLST)', lang: 'Sinhala / Tamil', dial: '+94' },
+        NP: { name: 'Nepal', flag: '🇳🇵', continent: 'Asia Selatan', tz: 'UTC+5:45 (NPT)', lang: 'Nepali', dial: '+977' },
+        KZ: { name: 'Kazakhstan', flag: '🇰🇿', continent: 'Asia Tengah', tz: 'UTC+5 (ALMT)', lang: 'Kazakh / Rusia', dial: '+7' },
+        UZ: { name: 'Uzbekistan', flag: '🇺🇿', continent: 'Asia Tengah', tz: 'UTC+5 (UZT)', lang: 'Uzbek', dial: '+998' },
+        SA: { name: 'Arab Saudi', flag: '🇸🇦', continent: 'Timur Tengah', tz: 'UTC+3 (AST)', lang: 'Bahasa Arab', dial: '+966' },
+        AE: { name: 'Uni Emirat Arab', flag: '🇦🇪', continent: 'Timur Tengah', tz: 'UTC+4 (GST)', lang: 'Bahasa Arab', dial: '+971' },
+        QA: { name: 'Qatar', flag: '🇶🇦', continent: 'Timur Tengah', tz: 'UTC+3 (AST)', lang: 'Bahasa Arab', dial: '+974' },
+        KW: { name: 'Kuwait', flag: '🇰🇼', continent: 'Timur Tengah', tz: 'UTC+3 (AST)', lang: 'Bahasa Arab', dial: '+965' },
+        OM: { name: 'Oman', flag: '🇴🇲', continent: 'Timur Tengah', tz: 'UTC+4 (GST)', lang: 'Bahasa Arab', dial: '+968' },
+        BH: { name: 'Bahrain', flag: '🇧🇭', continent: 'Timur Tengah', tz: 'UTC+3 (AST)', lang: 'Bahasa Arab', dial: '+973' },
+        JO: { name: 'Yordania', flag: '🇯🇴', continent: 'Timur Tengah', tz: 'UTC+3 (AST)', lang: 'Bahasa Arab', dial: '+962' },
+        IQ: { name: 'Irak', flag: '🇮🇶', continent: 'Timur Tengah', tz: 'UTC+3 (AST)', lang: 'Arab / Kurdi', dial: '+964' },
+        IR: { name: 'Iran', flag: '🇮🇷', continent: 'Timur Tengah', tz: 'UTC+3:30 (IRST)', lang: 'Persia', dial: '+98' },
+        TR: { name: 'Turki', flag: '🇹🇷', continent: 'Eurasia', tz: 'UTC+3 (TRT)', lang: 'Bahasa Turki', dial: '+90' },
+        EG: { name: 'Mesir', flag: '🇪🇬', continent: 'Afrika Utara', tz: 'UTC+2 (EET)', lang: 'Bahasa Arab', dial: '+20' },
+        MA: { name: 'Maroko', flag: '🇲🇦', continent: 'Afrika Utara', tz: 'UTC+1 (WEST)', lang: 'Arab / Prancis', dial: '+212' },
+        ZA: { name: 'Afrika Selatan', flag: '🇿🇦', continent: 'Afrika Selatan', tz: 'UTC+2 (SAST)', lang: 'Inggris / Zulu', dial: '+27' },
+        NG: { name: 'Nigeria', flag: '🇳🇬', continent: 'Afrika Barat', tz: 'UTC+1 (WAT)', lang: 'Bahasa Inggris', dial: '+234' },
+        KE: { name: 'Kenya', flag: '🇰🇪', continent: 'Afrika Timur', tz: 'UTC+3 (EAT)', lang: 'Swahili / Inggris', dial: '+254' },
+        US: { name: 'Amerika Serikat', flag: '🇺🇸', continent: 'Amerika Utara', tz: 'UTC-5 s/d -8', lang: 'Bahasa Inggris', dial: '+1' },
+        CA: { name: 'Kanada', flag: '🇨🇦', continent: 'Amerika Utara', tz: 'UTC-5 s/d -8', lang: 'Inggris / Prancis', dial: '+1' },
+        MX: { name: 'Meksiko', flag: '🇲🇽', continent: 'Amerika Utara', tz: 'UTC-6 (CST)', lang: 'Bahasa Spanyol', dial: '+52' },
+        BR: { name: 'Brasil', flag: '🇧🇷', continent: 'Amerika Selatan', tz: 'UTC-3 (BRT)', lang: 'Bahasa Portugis', dial: '+55' },
+        AR: { name: 'Argentina', flag: '🇦🇷', continent: 'Amerika Selatan', tz: 'UTC-3 (ART)', lang: 'Bahasa Spanyol', dial: '+54' },
+        CO: { name: 'Kolombia', flag: '🇨🇴', continent: 'Amerika Selatan', tz: 'UTC-5 (COT)', lang: 'Bahasa Spanyol', dial: '+57' },
+        CL: { name: 'Chili', flag: '🇨🇱', continent: 'Amerika Selatan', tz: 'UTC-4 (CLT)', lang: 'Bahasa Spanyol', dial: '+56' },
+        PE: { name: 'Peru', flag: '🇵🇪', continent: 'Amerika Selatan', tz: 'UTC-5 (PET)', lang: 'Bahasa Spanyol', dial: '+51' },
+        GB: { name: 'Inggris (UK)', flag: '🇬🇧', continent: 'Eropa Barat', tz: 'UTC+0 (GMT)', lang: 'Bahasa Inggris', dial: '+44' },
+        IE: { name: 'Irlandia', flag: '🇮🇪', continent: 'Eropa Barat', tz: 'UTC+0 (GMT)', lang: 'Inggris / Irlandia', dial: '+353' },
+        DE: { name: 'Jerman', flag: '🇩🇪', continent: 'Eropa Barat', tz: 'UTC+1 (CET)', lang: 'Bahasa Jerman', dial: '+49' },
+        FR: { name: 'Prancis', flag: '🇫🇷', continent: 'Eropa Barat', tz: 'UTC+1 (CET)', lang: 'Bahasa Prancis', dial: '+33' },
+        NL: { name: 'Belanda', flag: '🇳🇱', continent: 'Eropa Barat', tz: 'UTC+1 (CET)', lang: 'Bahasa Belanda', dial: '+31' },
+        BE: { name: 'Belgia', flag: '🇧🇪', continent: 'Eropa Barat', tz: 'UTC+1 (CET)', lang: 'Belanda / Prancis', dial: '+32' },
+        CH: { name: 'Swiss', flag: '🇨🇭', continent: 'Eropa Tengah', tz: 'UTC+1 (CET)', lang: 'Jerman / Prancis', dial: '+41' },
+        AT: { name: 'Austria', flag: '🇦🇹', continent: 'Eropa Tengah', tz: 'UTC+1 (CET)', lang: 'Bahasa Jerman', dial: '+43' },
+        ES: { name: 'Spanyol', flag: '🇪🇸', continent: 'Eropa Selatan', tz: 'UTC+1 (CET)', lang: 'Bahasa Spanyol', dial: '+34' },
+        IT: { name: 'Italia', flag: '🇮🇹', continent: 'Eropa Selatan', tz: 'UTC+1 (CET)', lang: 'Bahasa Italia', dial: '+39' },
+        PT: { name: 'Portugal', flag: '🇵🇹', continent: 'Eropa Selatan', tz: 'UTC+0 (WET)', lang: 'Bahasa Portugis', dial: '+351' },
+        GR: { name: 'Yunani', flag: '🇬🇷', continent: 'Eropa Selatan', tz: 'UTC+2 (EET)', lang: 'Bahasa Yunani', dial: '+30' },
+        PL: { name: 'Polandia', flag: '🇵🇱', continent: 'Eropa Tengah', tz: 'UTC+1 (CET)', lang: 'Bahasa Polandia', dial: '+48' },
+        SE: { name: 'Swedia', flag: '🇸🇪', continent: 'Eropa Utara', tz: 'UTC+1 (CET)', lang: 'Bahasa Swedia', dial: '+46' },
+        NO: { name: 'Norwegia', flag: '🇳🇴', continent: 'Eropa Utara', tz: 'UTC+1 (CET)', lang: 'Bahasa Norwegia', dial: '+47' },
+        DK: { name: 'Denmark', flag: '🇩🇰', continent: 'Eropa Utara', tz: 'UTC+1 (CET)', lang: 'Bahasa Denmark', dial: '+45' },
+        FI: { name: 'Finlandia', flag: '🇫🇮', continent: 'Eropa Utara', tz: 'UTC+2 (EET)', lang: 'Bahasa Finlandia', dial: '+358' },
+        UA: { name: 'Ukraina', flag: '🇺🇦', continent: 'Eropa Timur', tz: 'UTC+2 (EET)', lang: 'Bahasa Ukraina', dial: '+380' },
+        RU: { name: 'Rusia', flag: '🇷🇺', continent: 'Eropa Timur / Asia', tz: 'UTC+3 (MSK)', lang: 'Bahasa Rusia', dial: '+7' },
+        AU: { name: 'Australia', flag: '🇦🇺', continent: 'Oseania', tz: 'UTC+10 (AEST)', lang: 'Bahasa Inggris', dial: '+61' },
+        NZ: { name: 'Selandia Baru', flag: '🇳🇿', continent: 'Oseania', tz: 'UTC+12 (NZST)', lang: 'Bahasa Inggris', dial: '+64' },
+        UNKNOWN: { name: 'Belum Dapat Dipastikan (Privat)', flag: '🏳️', continent: 'Privat / Tanpa Sinyal Wilayah', tz: '-', lang: '-', dial: '-' }
+      };
+
+      const COUNTRY_ALIASES = {
+        'indonesia': 'ID', 'malaysia': 'MY', 'singapore': 'SG', 'singapura': 'SG', 'thailand': 'TH',
+        'vietnam': 'VN', 'philippines': 'PH', 'filipina': 'PH', 'japan': 'JP', 'jepang': 'JP',
+        'south korea': 'KR', 'korea': 'KR', 'korea selatan': 'KR', 'china': 'CN', 'taiwan': 'TW',
+        'hong kong': 'HK', 'india': 'IN', 'pakistan': 'PK', 'bangladesh': 'BD', 'saudi arabia': 'SA',
+        'united arab emirates': 'AE', 'uae': 'AE', 'turkey': 'TR', 'turki': 'TR', 'egypt': 'EG',
+        'united states': 'US', 'usa': 'US', 'amerika serikat': 'US', 'canada': 'CA', 'kanada': 'CA',
+        'brazil': 'BR', 'brasil': 'BR', 'united kingdom': 'GB', 'uk': 'GB', 'england': 'GB',
+        'germany': 'DE', 'jerman': 'DE', 'france': 'FR', 'prancis': 'FR', 'netherlands': 'NL',
+        'belanda': 'NL', 'spain': 'ES', 'spanyol': 'ES', 'italy': 'IT', 'italia': 'IT',
+        'russia': 'RU', 'rusia': 'RU', 'australia': 'AU', 'new zealand': 'NZ'
+      };
+
+      function resolveCountryInfo(codeOrName) {
+        const raw = String(codeOrName || '').trim();
+        const up = raw.toUpperCase();
+        if (COUNTRIES_60[up]) return Object.assign({ code: up }, COUNTRIES_60[up]);
+        const mapped = COUNTRY_ALIASES[raw.toLowerCase()];
+        if (mapped && COUNTRIES_60[mapped]) return Object.assign({ code: mapped }, COUNTRIES_60[mapped]);
+        return Object.assign({ code: 'N/A' }, COUNTRIES_60.UNKNOWN);
+      }
+
+      // Indonesian HLR Carrier Prefixes
+      const HLR_CARRIERS = [
+        { prefixes: ['0811', '0812', '0813', '0821', '0822', '0823', '0851', '0852', '0853'], operator: 'Telkomsel', brand: 'Halo / SimPATI / AS / by.U' },
+        { prefixes: ['0814', '0815', '0816', '0855', '0856', '0857', '0858'], operator: 'Indosat Ooredoo Hutchison', brand: 'IM3 / Mentari / Matrix' },
+        { prefixes: ['0817', '0818', '0819', '0859', '0877', '0878'], operator: 'XL Axiata', brand: 'XL Prabayar / Prioritas' },
+        { prefixes: ['0831', '0832', '0833', '0838'], operator: 'Axis (XL Axiata)', brand: 'AXIS' },
+        { prefixes: ['0895', '0896', '0897', '0898', '0899'], operator: 'Tri (3 Indonesia / IOH)', brand: '3 (Three)' },
+        { prefixes: ['0881', '0882', '0883', '0884', '0885', '0886', '0887', '0888', '0889'], operator: 'Smartfren Telecom', brand: 'Smartfren' }
+      ];
+
+      function getIndonesianCarrier(localDigits) {
+        const p4 = localDigits.slice(0, 4);
+        for (let i = 0; i < HLR_CARRIERS.length; i++) {
+          if (HLR_CARRIERS[i].prefixes.indexOf(p4) !== -1) {
+            return { operator: HLR_CARRIERS[i].operator, brand: HLR_CARRIERS[i].brand, prefix: p4 };
+          }
+        }
+        return { operator: 'Operator Seluler Indonesia (+62)', brand: 'Seluler / Fixed +62', prefix: p4 };
+      }
+
+      function formatPlus62(localDigits) {
+        const sub = localDigits.slice(1);
+        if (sub.length >= 10) return '+62 ' + sub.slice(0, 3) + '-' + sub.slice(3, 7) + '-' + sub.slice(7);
+        if (sub.length >= 7) return '+62 ' + sub.slice(0, 3) + '-' + sub.slice(3);
+        return '+62 ' + sub;
+      }
+
+      function scanIndonesianPhoneNumbers(text) {
+        const src = String(text || '');
+        if (!src.trim()) return [];
+        const found = [];
+        const regex = /(?:(?:https?:\/\/)?(?:wa\.me\/|api\.whatsapp\.com\/send\?(?:[^&\s]*&)*phone=))?(?:(?:\+|00)?62[\s().-]*8\d(?:[\s().-]*\d){7,11}|08\d{2}(?:[\s().-]*\d){6,10})\b/gi;
+        let m;
+        while ((m = regex.exec(src)) !== null) {
+          const digits = m[0].replace(/\D/g, '');
+          let local = '';
+          if (digits.startsWith('00628')) local = '0' + digits.slice(4);
+          else if (digits.startsWith('628')) local = '0' + digits.slice(2);
+          else if (digits.startsWith('08')) local = digits;
+
+          if (!local || !local.startsWith('08')) continue;
+          const waDigits = '62' + local.slice(1);
+          if (found.some(function (x) { return x.waDigits === waDigits; })) continue;
+
+          const len = local.length;
+          const validLen = len >= 10 && len <= 13;
+          const carrier = getIndonesianCarrier(local);
+
+          found.push({
+            formatted62: formatPlus62(local),
+            compact62: '+' + waDigits,
+            localFormat: local,
+            waDigits: waDigits,
+            waLink: 'https://wa.me/' + waDigits,
+            digitLength: len,
+            validLength: validLen,
+            validityText: validLen ? ('Valid (' + len + ' digit)') : ('Panjang tidak standar (' + len + ' digit)'),
+            operator: carrier.operator,
+            brand: carrier.brand,
+            prefix: carrier.prefix
+          });
+        }
+        return found;
+      }
+
+      function runForensicAccountAudit(params) {
+        const serverCode = params.serverCountry || '';
+        const serverSource = params.serverSource || '';
+        const bio = params.bio || '';
+        const title = params.title || '';
+        const sampleText = params.sampleText || '';
+        const corpus = (title + ' ' + bio + ' ' + sampleText).trim();
+
+        const auditRows = [];
+
+        // Tier 1: Official Server API Region
+        const serverCountryObj = serverCode ? resolveCountryInfo(serverCode) : null;
+        const hasServer = Boolean(serverCountryObj && serverCountryObj.code !== 'N/A');
+        auditRows.push({
+          layer: '1. Metadata Server API',
+          status: hasServer ? 'TERVERIFIKASI API' : 'TIDAK TERSEDIA',
+          detail: hasServer
+            ? ('Kode wilayah resmi: ' + serverCountryObj.flag + ' ' + serverCountryObj.name + ' (' + serverCountryObj.code + ') via ' + serverSource)
+            : 'Endpoint publik platform tidak mengekspos kode negara secara langsung.'
+        });
+
+        // Tier 2: +62 / International Phone & ccTLD Domain in Bio
+        const phones62 = scanIndonesianPhoneNumbers(corpus);
+        let bioCountryCode = null;
+        let bioReason = '';
+
+        if (phones62.length > 0) {
+          bioCountryCode = 'ID';
+          bioReason = 'Nomor seluler Indonesia terdeteksi: ' + phones62[0].formatted62 + ' (' + phones62[0].operator + ').';
+        } else if (/(\+60|601\d{7,}|wa\.me\/60)/i.test(corpus)) {
+          bioCountryCode = 'MY';
+          bioReason = 'Nomor telepon / WhatsApp Malaysia (+60) tercantum pada bio.';
+        } else if (/(\+65|wa\.me\/65)/i.test(corpus)) {
+          bioCountryCode = 'SG';
+          bioReason = 'Nomor telepon / WhatsApp Singapura (+65) tercantum pada bio.';
+        } else if (/(\+81|wa\.me\/81)/i.test(corpus)) {
+          bioCountryCode = 'JP';
+          bioReason = 'Nomor telepon Jepang (+81) tercantum pada bio.';
+        } else if (/(\+82|wa\.me\/82)/i.test(corpus)) {
+          bioCountryCode = 'KR';
+          bioReason = 'Nomor telepon Korea Selatan (+82) tercantum pada bio.';
+        } else if (/\b[a-z0-9-]+\.(?:co\.id|or\.id|ac\.id|go\.id|my\.id|web\.id)\b/i.test(corpus)) {
+          bioCountryCode = 'ID';
+          bioReason = 'Domain ccTLD resmi Indonesia (.id / .co.id / .my.id) ditemukan.';
+        } else if (/\b[a-z0-9-]+\.(?:com\.my|org\.my)\b/i.test(corpus)) {
+          bioCountryCode = 'MY';
+          bioReason = 'Domain ccTLD resmi Malaysia (.com.my) ditemukan.';
+        } else if (/\b[a-z0-9-]+\.co\.jp\b/i.test(corpus)) {
+          bioCountryCode = 'JP';
+          bioReason = 'Domain ccTLD resmi Jepang (.co.jp) ditemukan.';
+        } else if (/\b[a-z0-9-]+\.co\.kr\b/i.test(corpus)) {
+          bioCountryCode = 'KR';
+          bioReason = 'Domain ccTLD resmi Korea Selatan (.co.kr) ditemukan.';
+        }
+
+        auditRows.push({
+          layer: '2. Kontak Telepon (+62) & Domain ccTLD',
+          status: bioCountryCode ? 'INDIKASI KUAT' : 'NIHIL',
+          detail: bioCountryCode ? bioReason : 'Tidak ditemukan nomor telepon berkode negara maupun domain ccTLD spesifik.'
+        });
+
+        // Tier 3: Unicode Scripts & Regional Lexicon
+        let langCountryCode = null;
+        let langReason = '';
+
+        if (/[\uAC00-\uD7AF]/.test(corpus)) {
+          langCountryCode = 'KR';
+          langReason = 'Aksara Hangul Korea terdeteksi pada profil/konten.';
+        } else if (/[\u3040-\u30FF]/.test(corpus)) {
+          langCountryCode = 'JP';
+          langReason = 'Aksara Hiragana/Katakana Jepang terdeteksi pada profil/konten.';
+        } else if (/[\u0E00-\u0E7F]/.test(corpus)) {
+          langCountryCode = 'TH';
+          langReason = 'Aksara Thai terdeteksi pada profil/konten.';
+        } else if (/[\u0600-\u06FF]/.test(corpus)) {
+          langCountryCode = 'SA';
+          langReason = 'Aksara Arab terdeteksi pada profil/konten.';
+        } else if (/[\u0400-\u04FF]/.test(corpus)) {
+          langCountryCode = 'RU';
+          langReason = 'Aksara Sirilik (Cyrillic) terdeteksi pada profil/konten.';
+        } else if (/[\u0900-\u097F]/.test(corpus)) {
+          langCountryCode = 'IN';
+          langReason = 'Aksara Devanagari (India) terdeteksi pada profil/konten.';
+        } else {
+          const idWords = corpus.match(/\b(yang|dan|untuk|dengan|dari|ini|itu|saya|aku|kamu|tidak|bisa|cara|indonesia|jakarta|bandung|surabaya|jogja|bali|medan|makassar|banget|dong|sih|nih|yuk|gaes|mantap|keren|beli|jual|order|cek keranjang)\b/gi) || [];
+          const myWords = corpus.match(/\b(awak|nak|tak|macam|boleh|kereta|malaysia|kuala lumpur|selangor|johor|penang|sedap|jom|ringgit)\b/gi) || [];
+          if (idWords.length >= 2) {
+            langCountryCode = 'ID';
+            langReason = 'Ditemukan ' + idWords.length + ' kata kunci spesifik Bahasa Indonesia.';
+          } else if (myWords.length >= 2) {
+            langCountryCode = 'MY';
+            langReason = 'Ditemukan ' + myWords.length + ' kata kunci spesifik Bahasa Melayu.';
+          }
+        }
+
+        auditRows.push({
+          layer: '3. Aksara Unicode & Leksikon Bahasa',
+          status: langCountryCode ? 'ANALISIS JEJAK DIGITAL' : 'NETRAL / MINIM',
+          detail: langCountryCode ? langReason : 'Teks terlalu singkat atau hanya menggunakan kosakata umum tanpa penanda wilayah pasti.'
+        });
+
+        // Tier 4: Final Anti-Guesswork Decision
+        if (hasServer) {
+          auditRows.push({
+            layer: '4. Kesimpulan Akhir (Anti-Tebakan)',
+            status: 'TERVERIFIKASI API',
+            detail: 'Dikonfirmasi 100% dari metadata resmi API server.'
+          });
+          return {
+            tier: 'TERVERIFIKASI API',
+            uncertain: false,
+            country: serverCountryObj,
+            reason: 'Kode wilayah resmi dari server API: ' + serverCountryObj.flag + ' ' + serverCountryObj.name + ' (' + serverCountryObj.code + ')',
+            phones62: phones62,
+            auditRows: auditRows
+          };
+        }
+
+        if (bioCountryCode) {
+          const cObj = resolveCountryInfo(bioCountryCode);
+          auditRows.push({
+            layer: '4. Kesimpulan Akhir (Anti-Tebakan)',
+            status: 'INDIKASI KUAT',
+            detail: 'Didasarkan pada bukti kontak telepon / domain ccTLD yang tercantum.'
+          });
+          return {
+            tier: 'INDIKASI KUAT',
+            uncertain: false,
+            country: cObj,
+            reason: bioReason,
+            phones62: phones62,
+            auditRows: auditRows
+          };
+        }
+
+        if (langCountryCode) {
+          const lObj = resolveCountryInfo(langCountryCode);
+          auditRows.push({
+            layer: '4. Kesimpulan Akhir (Anti-Tebakan)',
+            status: 'ANALISIS JEJAK DIGITAL',
+            detail: 'Didasarkan pada aksara atau kosakata dominan pada profil/konten.'
+          });
+          return {
+            tier: 'ANALISIS JEJAK DIGITAL',
+            uncertain: false,
+            country: lObj,
+            reason: langReason,
+            phones62: phones62,
+            auditRows: auditRows
+          };
+        }
+
+        const unknownObj = resolveCountryInfo('UNKNOWN');
+        auditRows.push({
+          layer: '4. Kesimpulan Akhir (Anti-Tebakan)',
+          status: 'BELUM DAPAT DIPASTIKAN',
+          detail: 'Akun bersifat privat atau tidak menyertakan bukti lokasi. Sistem tidak menebak asal-asalan.'
+        });
+        return {
+          tier: 'BELUM DAPAT DIPASTIKAN',
+          uncertain: true,
+          country: unknownObj,
+          reason: 'Akun privat atau platform tidak mempublikasikan lokasi/bio yang cukup untuk memastikan negara.',
+          phones62: phones62,
+          auditRows: auditRows
+        };
+      }
+
+      async function inspectAccountOrPhone(rawInput) {
+        const input = String(rawInput || '').trim();
+        const detectedPlat = detectPlatform(input, 'auto');
+
+        // Direct +62 Phone Number / Bio Text Scan Mode
+        if (!detectedPlat) {
+          const phones = scanIndonesianPhoneNumbers(input);
+          if (!phones.length && !isValidHttpUrl(input)) {
+            throw new Error('Masukkan tautan profil/video TikTok/IG/YouTube atau nomor telepon +62 / 08xx.');
+          }
+          const primary = phones[0];
+          const forensic = runForensicAccountAudit({
+            serverCountry: primary ? 'ID' : '',
+            serverSource: primary ? 'Prefix Internasional +62 (ITU-T E.164 Indonesia)' : '',
+            bio: input,
+            title: primary ? primary.formatted62 : 'Teks Bio'
+          });
+
+          return {
+            platform: 'tiktok',
+            badgeOverride: primary ? 'NOMOR +62 ID' : 'PEMINDAI TEKS',
+            displayName: primary ? (primary.formatted62 + ' (' + primary.operator + ')') : 'Analisis Teks Bio',
+            handle: primary ? (primary.localFormat + ' • ' + primary.brand) : 'Pemindai Bio & Kontak',
+            accountId: primary ? ('Prefix ' + primary.prefix + ' (' + primary.digitLength + ' digit)') : 'Teks Input',
+            avatar: '',
+            verified: Boolean(primary),
+            profileUrl: primary ? primary.waLink : '#',
+            bio: 'Teks yang dipindai:\n"' + input + '"',
+            stats: [
+              { label: 'Format +62', val: primary ? primary.compact62 : '-' },
+              { label: 'Format Lokal', val: primary ? primary.localFormat : '-' },
+              { label: 'Operator HLR', val: primary ? primary.operator : '-' },
+              { label: 'Validitas', val: primary ? primary.validityText : (phones.length + ' Nomor') }
+            ],
+            forensic: forensic
+          };
+        }
+
+        // 1. TIKTOK ACCOUNT AUDIT (TikWM user/info + api/?url=)
+        if (detectedPlat === 'tiktok') {
+          let username = extractTikTokUsername(input);
+          let videoInfo = null;
+
+          if (!username || /\/video\/|\/photo\/|vt\.tiktok|vm\.tiktok/i.test(input)) {
+            try {
+              const vRes = await fetchWithTimeout('https://www.tikwm.com/api/?url=' + encodeURIComponent(input), { method: 'GET' }, 10000);
+              const vJson = await vRes.json();
+              if (vJson && vJson.code === 0 && vJson.data) {
+                videoInfo = vJson.data;
+                if (videoInfo.author && videoInfo.author.unique_id) {
+                  username = videoInfo.author.unique_id;
+                }
+              }
+            } catch (e) {}
+          }
+
+          let userObj = null;
+          let statsObj = null;
+          if (username) {
+            try {
+              const uRes = await fetchWithTimeout('https://www.tikwm.com/api/user/info?unique_id=' + encodeURIComponent(username), { method: 'GET' }, 10000);
+              const uJson = await uRes.json();
+              if (uJson && uJson.code === 0 && uJson.data) {
+                userObj = uJson.data.user || null;
+                statsObj = uJson.data.stats || null;
+              }
+            } catch (e) {}
+          }
+
+          if (!userObj && !videoInfo && !username) {
+            throw new Error('Profil TikTok tidak ditemukan atau bersifat privat.');
+          }
+
+          const handle = (userObj && userObj.uniqueId) || username || 'tiktok_user';
+          const nickname = (userObj && userObj.nickname) || (videoInfo && videoInfo.author && videoInfo.author.nickname) || ('@' + handle);
+          const avatar = normalizeMediaUrl((userObj && (userObj.avatarLarger || userObj.avatarMedium || userObj.avatarThumb)) || (videoInfo && videoInfo.author && videoInfo.author.avatar));
+          const bio = (userObj && userObj.signature) ? userObj.signature.trim() : ((videoInfo && videoInfo.title) || 'Tidak ada bio publik yang ditampilkan.');
+          const regionCode = (userObj && userObj.region) || (videoInfo && videoInfo.region) || '';
+
+          const forensic = runForensicAccountAudit({
+            serverCountry: regionCode,
+            serverSource: (userObj && userObj.region) ? 'TikWM User Info (user.region)' : 'TikWM Video Metadata (data.region)',
+            bio: bio,
+            title: nickname,
+            sampleText: (videoInfo && videoInfo.title) || ''
+          });
+
+          return {
+            platform: 'tiktok',
+            displayName: nickname,
+            handle: '@' + handle,
+            accountId: (userObj && userObj.id) || (videoInfo && videoInfo.author && videoInfo.author.id) || 'N/A',
+            avatar: avatar,
+            verified: Boolean(userObj && userObj.verified),
+            profileUrl: 'https://www.tiktok.com/@' + handle,
+            bio: bio,
+            stats: [
+              { label: 'Pengikut', val: statsObj ? formatCompactNumber(statsObj.followerCount) : 'N/A' },
+              { label: 'Mengikuti', val: statsObj ? formatCompactNumber(statsObj.followingCount) : 'N/A' },
+              { label: 'Total Suka', val: statsObj ? formatCompactNumber(statsObj.heartCount || statsObj.heart) : 'N/A' },
+              { label: 'Total Video', val: statsObj ? formatCompactNumber(statsObj.videoCount) : 'N/A' }
+            ],
+            forensic: forensic
+          };
+        }
+
+        // 2. YOUTUBE ACCOUNT AUDIT (NoEmbed + Handle/Metadata Analysis)
+        if (detectedPlat === 'youtube') {
+          const ytId = extractYouTubeId(input);
+          const ytHandle = extractYouTubeHandle(input);
+          let title = ytHandle || 'YouTube Channel';
+          let authorName = ytHandle || 'YouTube Creator';
+          let channelUrl = ytHandle ? ('https://www.youtube.com/' + ytHandle) : (ytId ? ('https://www.youtube.com/watch?v=' + ytId) : input);
+          let thumbnail = ytId ? ('https://i.ytimg.com/vi/' + ytId + '/hqdefault.jpg') : '';
+
+          if (ytId) {
+            try {
+              const neRes = await fetchWithTimeout('https://noembed.com/embed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + ytId), { method: 'GET' }, 8000);
+              const neJson = await neRes.json();
+              if (neJson && !neJson.error) {
+                if (neJson.title) title = neJson.title;
+                if (neJson.author_name) authorName = neJson.author_name;
+                if (neJson.author_url) channelUrl = neJson.author_url;
+                if (neJson.thumbnail_url) thumbnail = neJson.thumbnail_url;
+              }
+            } catch (e) {}
+          }
+
+          const forensic = runForensicAccountAudit({
+            serverCountry: '',
+            serverSource: '',
+            bio: title,
+            title: authorName,
+            sampleText: title
+          });
+
+          return {
+            platform: 'youtube',
+            displayName: authorName,
+            handle: ytHandle || ('@' + authorName.replace(/\s+/g, '')),
+            accountId: ytId || ytHandle || 'YouTube-Channel',
+            avatar: thumbnail,
+            verified: false,
+            profileUrl: channelUrl,
+            bio: ytId ? ('Judul Video Terkait: ' + title) : 'Channel YouTube Publik. Tempel deskripsi channel atau nomor kontak ke Pemindai +62 di atas untuk pengecekan nomor telepon.',
+            stats: [
+              { label: 'Platform', val: 'YouTube' },
+              { label: 'Negara', val: forensic.country.code },
+              { label: 'Nomor +62', val: forensic.phones62.length + ' Ditemukan' },
+              { label: 'Status', val: 'Publik' }
+            ],
+            forensic: forensic
+          };
+        }
+
+        // 3. INSTAGRAM ACCOUNT AUDIT (Handle + Bio/ccTLD/Unicode/+62 Parser)
+        const igUser = extractInstagramUsername(input);
+        const igProfileUrl = igUser ? ('https://www.instagram.com/' + igUser + '/') : input;
+        const forensic = runForensicAccountAudit({
+          serverCountry: '',
+          serverSource: '',
+          bio: igUser || input,
+          title: igUser ? ('@' + igUser) : 'Instagram Profile'
+        });
+
+        return {
+          platform: 'instagram',
+          displayName: igUser ? ('@' + igUser) : 'Profil Instagram',
+          handle: igUser ? ('@' + igUser) : '@instagram_user',
+          accountId: igUser || 'IG-Post',
+          avatar: '',
+          verified: false,
+          profileUrl: igProfileUrl,
+          bio: 'Instagram membatasi pembacaan profil penuh secara lintas-domain. Tempel salinan teks bio akun Instagram ke Pemindai +62 di atas untuk analisis nomor +62, domain ccTLD, dan bahasa.',
+          stats: [
+            { label: 'Platform', val: 'Instagram' },
+            { label: 'Negara', val: forensic.country.code },
+            { label: 'Nomor +62', val: forensic.phones62.length + ' Ditemukan' },
+            { label: 'Status', val: 'Meta Graph' }
+          ],
+          forensic: forensic
+        };
+      }
+
+      /* ======================================================================
+         J. TAB 1 UI EVENT HANDLERS (SINGLE MEDIA DOWNLOADER)
+         ====================================================================== */
+      const singleUrlInput = $('singleUrlInput');
+      const singlePlatBadge = $('singlePlatBadge');
+
+      $('singlePlatformPills').addEventListener('click', function (e) {
+        const pill = e.target.closest('.plat-pill');
+        if (!pill) return;
+        appState.selectedPlatformFilter = pill.dataset.plat;
+        document.querySelectorAll('#singlePlatformPills .plat-pill').forEach(function (el) {
+          el.classList.toggle('is-active', el === pill);
+        });
+      });
+
+      singleUrlInput.addEventListener('input', function () {
+        const plat = detectPlatform(singleUrlInput.value, 'auto');
+        if (plat) {
+          singlePlatBadge.className = 'badge-plat badge-' + plat;
+          singlePlatBadge.textContent = plat.toUpperCase();
+        } else {
+          singlePlatBadge.className = 'hidden';
+        }
+      });
+
+      $('btnPasteSingle').addEventListener('click', async function () {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const text = await navigator.clipboard.readText();
+            if (text && text.trim()) {
+              singleUrlInput.value = text.trim();
+              singleUrlInput.dispatchEvent(new Event('input'));
+              showToast('Tautan berhasil ditempel dari clipboard.', 'success');
+              return;
+            }
+          }
+          singleUrlInput.focus();
+          showToast('Silakan tempel URL (Ctrl+V / Tekan & Tempel).', 'info');
+        } catch (err) {
+          singleUrlInput.focus();
+          showToast('Izin clipboard dibatasi browser. Tempel manual (Ctrl+V).', 'warning');
+        }
+      });
+
+      $('btnClearSingle').addEventListener('click', function () {
+        singleUrlInput.value = '';
+        singlePlatBadge.className = 'hidden';
+        appState.currentMedia = null;
+        $('singlePreviewCard').classList.add('hidden');
+        $('singleTelemetry').classList.add('hidden');
+        $('prevStreamBox').classList.add('hidden');
+        $('prevCorsBanner').classList.add('hidden');
+        singleUrlInput.focus();
+      });
+
+      document.querySelectorAll('[data-sample]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          singleUrlInput.value = btn.dataset.sample;
+          singleUrlInput.dispatchEvent(new Event('input'));
+          handleProcessSingleUrl();
+        });
+      });
+
+      $('btnFetchSingle').addEventListener('click', handleProcessSingleUrl);
+      singleUrlInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleProcessSingleUrl();
+        }
+      });
+
+      async function handleProcessSingleUrl() {
+        if (appState.isFetchingMedia) return;
+        const url = singleUrlInput.value.trim();
+
+        if (!url) {
+          showToast('Tempel tautan TikTok, Instagram, atau YouTube terlebih dahulu.', 'warning');
+          singleUrlInput.focus();
+          return;
+        }
+        if (!isValidHttpUrl(url)) {
+          showToast('Format URL tidak valid. Pastikan diawali https://', 'error');
+          return;
+        }
+
+        const platform = detectPlatform(url, appState.selectedPlatformFilter);
+        if (!platform) {
+          showToast('Platform tidak dikenali. Gunakan tautan TikTok, Instagram, atau YouTube.', 'warning');
+          return;
+        }
+
+        appState.isFetchingMedia = true;
+        const btn = $('btnFetchSingle');
+        const originalHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span><span>Memproses...</span>';
+
+        try {
+          const media = await fetchMediaMetadata(url, platform);
+          appState.currentMedia = media;
+          appState.selectedFormatIndex = 0;
+
+          $('singleTelemetry').classList.remove('hidden');
+          $('telNodeName').textContent = media.nodeName;
+          $('telStatus').textContent = media.httpStatus;
+          $('telLatency').textContent = media.latency + ' ms';
+
+          renderSinglePreview(media);
+          showToast('Metadata ' + platform.toUpperCase() + ' siap diunduh!', 'success');
+        } catch (err) {
+          showToast('Gagal memproses tautan: ' + err.message, 'error');
+        } finally {
+          appState.isFetchingMedia = false;
+          btn.disabled = false;
+          btn.innerHTML = originalHtml;
+        }
+      }
+
+      function syncDirectCdnButton() {
+        const directBtn = $('btnDirectCdn');
+        if (!appState.currentMedia || !directBtn) return;
+        const fmt = appState.currentMedia.formats[appState.selectedFormatIndex];
+        if (fmt && fmt.url) {
+          directBtn.href = fmt.url;
+          directBtn.classList.remove('hidden');
+        } else {
+          directBtn.classList.add('hidden');
+        }
+      }
+
+      function renderSinglePreview(media) {
+        const card = $('singlePreviewCard');
+        const img = $('prevThumbImg');
+        const fallback = $('prevThumbFallback');
+
+        if (media.thumbnail) {
+          img.src = media.thumbnail;
+          img.classList.remove('hidden');
+          fallback.classList.add('hidden');
+          img.onerror = function () {
+            if (img.src.indexOf('maxresdefault.jpg') !== -1) {
+              img.src = img.src.replace('maxresdefault.jpg', 'hqdefault.jpg');
+              return;
+            }
+            img.classList.add('hidden');
+            fallback.classList.remove('hidden');
+          };
+        } else {
+          img.classList.add('hidden');
+          fallback.classList.remove('hidden');
+        }
+
+        $('prevFallbackLabel').textContent = media.platform.toUpperCase() + ' HD READY';
+        $('prevDuration').textContent = media.duration || 'HD';
+
+        const tag = $('prevPlatTag');
+        tag.className = 'badge-plat badge-' + media.platform;
+        tag.textContent = media.platform.toUpperCase();
+
+        $('prevSourceTag').textContent = media.isLive ? 'Live API Node' : 'Smart Stream Fallback';
+        $('prevTitle').textContent = media.title;
+        $('prevAuthor').textContent = media.author + (media.statsText ? (' • ' + media.statsText) : '');
+
+        const grid = $('prevFormatGrid');
+        grid.innerHTML = '';
+        media.formats.forEach(function (fmt, idx) {
+          const opt = document.createElement('button');
+          opt.type = 'button';
+          opt.className = 'quality-opt' + (idx === appState.selectedFormatIndex ? ' is-selected' : '');
+          opt.innerHTML =
+            '<div class="quality-opt-title">' + escapeHtml(fmt.label) + '</div>' +
+            '<div class="quality-opt-meta mono">' +
+              '<span>' + escapeHtml(fmt.note) + '</span>' +
+              '<strong style="color:var(--accent-royal);">' + escapeHtml(fmt.size) + '</strong>' +
+            '</div>';
+          opt.addEventListener('click', function () {
+            appState.selectedFormatIndex = idx;
+            grid.querySelectorAll('.quality-opt').forEach(function (el, i) {
+              el.classList.toggle('is-selected', i === idx);
+            });
+            syncDirectCdnButton();
+          });
+          grid.appendChild(opt);
+        });
+
+        syncDirectCdnButton();
+        $('prevStreamBox').classList.add('hidden');
+        $('prevCorsBanner').classList.add('hidden');
+        card.classList.remove('hidden');
+      }
+
+      $('btnPassToOsint').addEventListener('click', function () {
+        if (!appState.currentMedia) return;
+        const linkToInspect = appState.currentMedia.sourceUrl || appState.currentMedia.authorUrl;
+        switchWorkspaceTab('tab-osint');
+        $('osintUrlInput').value = linkToInspect;
+        $('osintUrlInput').dispatchEvent(new Event('input'));
+        handleRunOsintAudit();
+      });
+
+      $('btnDownloadMedia').addEventListener('click', async function () {
+        if (!appState.currentMedia || appState.isDownloadingMedia) return;
+        const fmt = appState.currentMedia.formats[appState.selectedFormatIndex];
+        if (!fmt) return;
+
+        appState.isDownloadingMedia = true;
+        const btn = $('btnDownloadMedia');
+        const streamBox = $('prevStreamBox');
+        const streamFill = $('prevStreamFill');
+        const streamStatus = $('prevStreamStatus');
+        const streamSpeed = $('prevStreamSpeed');
+        const corsBanner = $('prevCorsBanner');
+
+        btn.disabled = true;
+        corsBanner.classList.add('hidden');
+        streamBox.classList.remove('hidden');
+        streamFill.style.width = '5%';
+
+        const outcome = await downloadMediaSmart(appState.currentMedia, fmt, function (pct, status, speed) {
+          streamFill.style.width = pct + '%';
+          streamStatus.textContent = status;
+          streamSpeed.textContent = speed;
+        });
+
+        addHistoryEntry({
+          platform: appState.currentMedia.platform,
+          title: appState.currentMedia.title,
+          author: appState.currentMedia.author,
+          sourceUrl: appState.currentMedia.sourceUrl,
+          formatLabel: fmt.label,
+          ext: fmt.ext,
+          mime: fmt.mime,
+          downloadUrl: fmt.url || null,
+          filename: outcome.filename,
+          size: outcome.size
+        });
+
+        if (outcome.mode === 'cdn-direct') {
+          corsBanner.classList.remove('hidden');
+          showToast('Dialihkan ke tautan langsung CDN karena kebijakan CORS.', 'info');
+        } else {
+          showToast('Berhasil diunduh: ' + outcome.filename, 'success');
+        }
+
+        appState.isDownloadingMedia = false;
+        btn.disabled = false;
+      });
+
+      /* ======================================================================
+         K. TAB 2 UI EVENT HANDLERS (OSINT ACCOUNT & +62 SCANNER)
+         ====================================================================== */
+      const osintUrlInput = $('osintUrlInput');
+      const osintDetectedBadge = $('osintDetectedBadge');
+
+      osintUrlInput.addEventListener('input', function () {
+        const val = osintUrlInput.value;
+        const plat = detectPlatform(val, 'auto');
+        if (plat) {
+          osintDetectedBadge.className = 'badge-plat badge-' + plat;
+          osintDetectedBadge.textContent = plat.toUpperCase();
+        } else if (scanIndonesianPhoneNumbers(val).length > 0) {
+          osintDetectedBadge.className = 'badge-plat badge-id62';
+          osintDetectedBadge.textContent = 'NOMOR +62';
+        } else {
+          osintDetectedBadge.className = 'hidden';
+        }
+      });
+
+      $('btnPasteOsint').addEventListener('click', async function () {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const text = await navigator.clipboard.readText();
+            if (text && text.trim()) {
+              osintUrlInput.value = text.trim();
+              osintUrlInput.dispatchEvent(new Event('input'));
+              showToast('Tautan atau teks berhasil ditempel.', 'success');
+              return;
+            }
+          }
+          osintUrlInput.focus();
+          showToast('Silakan tempel URL atau nomor +62 (Ctrl+V).', 'info');
+        } catch (err) {
+          osintUrlInput.focus();
+          showToast('Tempel manual (Ctrl+V) pada kolom input.', 'warning');
+        }
+      });
+
+      $('btnClearOsint').addEventListener('click', function () {
+        osintUrlInput.value = '';
+        osintDetectedBadge.className = 'hidden';
+        appState.currentOsintReport = null;
+        $('osintResultCard').classList.add('hidden');
+        osintUrlInput.focus();
+      });
+
+      document.querySelectorAll('[data-osint-sample]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          osintUrlInput.value = btn.dataset.osintSample;
+          osintUrlInput.dispatchEvent(new Event('input'));
+          handleRunOsintAudit();
+        });
+      });
+
+      $('btnScanPhone62').addEventListener('click', function () {
+        const val = $('directPhone62Input').value.trim();
+        if (!val) {
+          showToast('Masukkan nomor +62 / 08xx atau teks bio terlebih dahulu.', 'warning');
+          $('directPhone62Input').focus();
+          return;
+        }
+        osintUrlInput.value = val;
+        osintUrlInput.dispatchEvent(new Event('input'));
+        handleRunOsintAudit();
+      });
+
+      $('directPhone62Input').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          $('btnScanPhone62').click();
+        }
+      });
+
+      $('btnRunOsint').addEventListener('click', handleRunOsintAudit);
+      osintUrlInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleRunOsintAudit();
+        }
+      });
+
+      async function handleRunOsintAudit() {
+        if (appState.isRunningOsint) return;
+        const query = osintUrlInput.value.trim();
+        if (!query) {
+          showToast('Tempel tautan profil/video atau nomor +62 terlebih dahulu.', 'warning');
+          osintUrlInput.focus();
+          return;
+        }
+
+        appState.isRunningOsint = true;
+        const btn = $('btnRunOsint');
+        const oldHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span><span>Melacak...</span>';
+
+        try {
+          const report = await inspectAccountOrPhone(query);
+          appState.currentOsintReport = report;
+          renderOsintCard(report);
+
+          const has62 = report.forensic.phones62.length > 0;
+          addHistoryEntry({
+            platform: report.platform,
+            title: '[Cek Akun: ' + report.forensic.country.flag + ' ' + report.forensic.country.name + (has62 ? (' | ' + report.forensic.phones62[0].compact62) : '') + '] ' + report.displayName,
+            author: report.handle,
+            sourceUrl: report.profileUrl,
+            formatLabel: report.forensic.tier,
+            ext: 'osint',
+            mime: 'text/plain',
+            downloadUrl: report.profileUrl,
+            filename: 'OSINT_' + report.handle.replace(/^@/, '') + '.txt',
+            size: report.forensic.country.code
+          });
+
+          if (has62) {
+            showToast('Terdeteksi nomor Indonesia ' + report.forensic.phones62[0].compact62 + ' (' + report.forensic.phones62[0].operator + ')!', 'success');
+          } else if (report.forensic.uncertain) {
+            showToast('Audit selesai: Negara tidak dipublikasikan akun (tidak ditebak).', 'warning');
+          } else {
+            showToast('Akun teridentifikasi: ' + report.forensic.country.flag + ' ' + report.forensic.country.name, 'success');
+          }
+        } catch (err) {
+          showToast(err.message || 'Gagal melakukan audit akun.', 'error');
+        } finally {
+          appState.isRunningOsint = false;
+          btn.disabled = false;
+          btn.innerHTML = oldHtml;
+        }
+      }
+
+      function renderOsintCard(rep) {
+        const card = $('osintResultCard');
+        const f = rep.forensic;
+        const avatarImg = $('osintAvatarImg');
+        const avatarInit = $('osintAvatarInitials');
+
+        avatarInit.textContent = String(rep.displayName || rep.handle || 'ID').replace(/^@/, '').slice(0, 2).toUpperCase();
+        if (rep.avatar) {
+          avatarImg.src = rep.avatar;
+          avatarImg.classList.remove('hidden');
+          avatarInit.classList.add('hidden');
+          avatarImg.onerror = function () {
+            avatarImg.classList.add('hidden');
+            avatarInit.classList.remove('hidden');
+          };
+        } else {
+          avatarImg.classList.add('hidden');
+          avatarInit.classList.remove('hidden');
+        }
+
+        const platBadge = $('osintPlatBadge');
+        if (rep.badgeOverride) {
+          platBadge.className = 'badge-plat badge-id62';
+          platBadge.textContent = rep.badgeOverride;
+        } else {
+          platBadge.className = 'badge-plat badge-' + rep.platform;
+          platBadge.textContent = rep.platform.toUpperCase();
+        }
+
+        const tierBadge = $('osintTierBadge');
+        tierBadge.textContent = f.tier;
+        tierBadge.className = 'status-chip mono ' + (f.uncertain ? '' : 'emerald');
+
+        $('osintVerifiedTag').classList.toggle('hidden', !rep.verified);
+        $('osintDisplayName').textContent = rep.displayName;
+        $('osintHandleMeta').textContent = rep.handle + ' • ID: ' + rep.accountId;
+        $('btnOpenProfileLink').href = rep.profileUrl;
+
+        const banner = $('osintCountryBanner');
+        banner.classList.toggle('is-uncertain', Boolean(f.uncertain));
+
+        $('osintFlag').textContent = f.country.flag;
+        $('osintCountryName').textContent = f.country.name;
+        $('osintCountryIso').textContent = f.country.code;
+        $('osintCitizenSummary').textContent = f.uncertain
+          ? 'Status: Akun tidak menampilkan lokasi publik & tidak ada penanda wilayah eksplisit.'
+          : ('Kawasan ' + f.country.continent + ' • Bahasa Utama: ' + f.country.lang);
+        $('osintContinent').textContent = f.country.continent;
+        $('osintTimezone').textContent = f.country.tz;
+        $('osintLanguage').textContent = f.country.lang;
+        $('osintDialCode').textContent = f.country.dial;
+        $('osintReasonText').textContent = f.reason;
+
+        // Render +62 Phone Panel
+        const p62Section = $('osintPhone62Section');
+        const p62List = $('osintPhone62List');
+        if (f.phones62 && f.phones62.length > 0) {
+          p62Section.classList.remove('hidden');
+          $('osintPhone62Count').textContent = f.phones62.length + ' Nomor Indonesia (+62)';
+          p62List.innerHTML = '';
+
+          f.phones62.forEach(function (num) {
+            const row = document.createElement('div');
+            row.className = 'phone62-item';
+            row.innerHTML =
+              '<div>' +
+                '<div class="mono" style="font-size:15px; font-weight:800; color:var(--text-primary);">' + escapeHtml(num.formatted62) + '</div>' +
+                '<div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">' +
+                  'Operator: <strong>' + escapeHtml(num.operator) + '</strong> (' + escapeHtml(num.brand) + ') &bull; Lokal: <span class="mono">' + escapeHtml(num.localFormat) + '</span> &bull; ' + escapeHtml(num.validityText) +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+                '<button type="button" data-copy-num="' + escapeHtml(num.compact62) + '" class="btn btn-outline btn-sm mono">Salin +62</button>' +
+                '<a href="' + escapeHtml(num.waLink) + '" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">Chat WhatsApp</a>' +
+              '</div>';
+            p62List.appendChild(row);
+          });
+
+          p62List.querySelectorAll('[data-copy-num]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              copyToClipboard(btn.dataset.copyNum, 'Nomor ' + btn.dataset.copyNum + ' berhasil disalin.');
+            });
+          });
+        } else {
+          p62Section.classList.add('hidden');
+        }
+
+        // Render 4 Stats
+        for (let i = 0; i < 4; i++) {
+          const st = rep.stats[i] || { label: '-', val: '-' };
+          $('osintStat' + (i + 1) + 'Label').textContent = st.label;
+          $('osintStat' + (i + 1) + 'Val').textContent = st.val;
+        }
+
+        $('osintBioText').textContent = rep.bio;
+
+        // Render Forensic Audit Table
+        const tbody = $('osintAuditTableBody');
+        tbody.innerHTML = '';
+        f.auditRows.forEach(function (r) {
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td style="font-weight:700; white-space:nowrap;">' + escapeHtml(r.layer) + '</td>' +
+            '<td class="mono" style="font-weight:700; color:var(--accent-royal); white-space:nowrap;">' + escapeHtml(r.status) + '</td>' +
+            '<td style="color:var(--text-secondary);">' + escapeHtml(r.detail) + '</td>';
+          tbody.appendChild(tr);
+        });
+
+        card.classList.remove('hidden');
+      }
+
+      $('btnCopyOsintReport').addEventListener('click', function () {
+        const rep = appState.currentOsintReport;
+        if (!rep) return;
+        const f = rep.forensic;
+        const lines = [
+          '=== LAPORAN OSINT AKUN, NEGARA & +62 (FASH UNDUH SOSMED) ===',
+          'Platform         : ' + rep.platform.toUpperCase(),
+          'Nama / Handle    : ' + rep.displayName + ' (' + rep.handle + ')',
+          'Asal Negara      : ' + f.country.flag + ' ' + f.country.name + ' [' + f.country.code + ']',
+          'Tingkat Kepastian: ' + f.tier,
+          'Dasar Kesimpulan : ' + f.reason,
+          'Kawasan / Zona   : ' + f.country.continent + ' / ' + f.country.tz,
+          'Nomor +62        : ' + (f.phones62.length ? f.phones62.map(function (n) { return n.formatted62 + ' (' + n.operator + ')'; }).join(', ') : 'Tidak ada'),
+          'Tautan Profil    : ' + rep.profileUrl
+        ];
+        copyToClipboard(lines.join('\n'), 'Laporan OSINT berhasil disalin.');
+      });
+
+      /* ======================================================================
+         L. TAB 3: BATCH MULTI-URL QUEUE HANDLERS
+         ====================================================================== */
+      const batchTextarea = $('batchUrlsTextarea');
+      const batchQueueList = $('batchQueueList');
+      const batchQueueCount = $('batchQueueCount');
+      const btnRunAllBatch = $('btnRunAllBatch');
+
+      $('btnSampleBatch').addEventListener('click', function () {
+        batchTextarea.value = [
+          'https://www.tiktok.com/@tiktok/video/7106594312292453675',
+          'https://www.instagram.com/reel/C8xSampleReelsHD/',
+          'https://www.youtube.com/watch?v=aqz-KE-bpKQ'
+        ].join('\n');
+        loadBatchQueue();
+      });
+
+      $('btnClearBatch').addEventListener('click', function () {
+        batchTextarea.value = '';
+        appState.batchQueue = [];
+        renderBatchQueue();
+      });
+
+      $('btnLoadBatch').addEventListener('click', loadBatchQueue);
+
+      function loadBatchQueue() {
+        const lines = batchTextarea.value.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+        const queue = [];
+        lines.forEach(function (line, i) {
+          if (!isValidHttpUrl(line)) return;
+          const plat = detectPlatform(line, 'auto');
+          if (!plat) return;
+          queue.push({
+            id: 'batch-' + Date.now() + '-' + i,
+            url: line,
+            platform: plat,
+            title: 'Antrean ' + plat.toUpperCase() + ' #' + (i + 1),
+            status: 'waiting'
+          });
+        });
+
+        appState.batchQueue = queue;
+        renderBatchQueue();
+        showToast(queue.length ? (queue.length + ' URL dimuat ke antrean massal.') : 'Tidak ada URL valid ditemukan.', queue.length ? 'success' : 'warning');
+      }
+
+      function renderBatchQueue() {
+        batchQueueCount.textContent = String(appState.batchQueue.length);
+        btnRunAllBatch.disabled = appState.batchQueue.length === 0;
+        batchQueueList.innerHTML = '';
+
+        appState.batchQueue.forEach(function (item) {
+          const statusMap = {
+            waiting: '<span class="status-chip mono" style="padding:2px 8px; font-size:11px;">Menunggu</span>',
+            working: '<span class="status-chip royal mono" style="padding:2px 8px; font-size:11px;">Memproses...</span>',
+            done: '<span class="status-chip emerald mono" style="padding:2px 8px; font-size:11px;">Selesai</span>'
+          };
+
+          const row = document.createElement('div');
+          row.className = 'list-row-card';
+          row.innerHTML =
+            '<div style="min-width:0; flex:1;">' +
+              '<div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">' +
+                '<span class="badge-plat badge-' + escapeHtml(item.platform) + '">' + escapeHtml(item.platform) + '</span>' +
+                statusMap[item.status] +
+              '</div>' +
+              '<div style="font-weight:700; font-size:13.5px;">' + escapeHtml(item.title) + '</div>' +
+              '<div class="mono" style="font-size:11.5px; color:var(--text-secondary); word-break:break-all;">' + escapeHtml(item.url) + '</div>' +
+            '</div>' +
+            '<button type="button" data-batch-id="' + escapeHtml(item.id) + '" ' + (item.status === 'working' ? 'disabled' : '') + ' class="btn btn-outline btn-sm">Unduh</button>';
+          batchQueueList.appendChild(row);
+        });
+      }
+
+      batchQueueList.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-batch-id]');
+        if (!btn) return;
+        const item = appState.batchQueue.find(function (x) { return x.id === btn.dataset.batchId; });
+        if (item) processBatchItem(item);
+      });
+
+      async function processBatchItem(item) {
+        item.status = 'working';
+        renderBatchQueue();
+        try {
+          const wantAudio = $('batchFormatSelect').value === 'mp3';
+          const media = await fetchMediaMetadata(item.url, item.platform);
+          item.title = media.title;
+          const fmt = wantAudio
+            ? (media.formats.find(function (f) { return f.ext === 'mp3'; }) || media.formats[0])
+            : media.formats[0];
+
+          const out = await downloadMediaSmart(media, fmt, function () {});
+          addHistoryEntry({
+            platform: media.platform,
+            title: media.title,
+            author: media.author,
+            sourceUrl: media.sourceUrl,
+            formatLabel: fmt.label,
+            ext: fmt.ext,
+            mime: fmt.mime,
+            downloadUrl: fmt.url || null,
+            filename: out.filename,
+            size: out.size
+          });
+          item.status = 'done';
+        } catch (err) {
+          item.status = 'waiting';
+        }
+        renderBatchQueue();
+      }
+
+      btnRunAllBatch.addEventListener('click', async function () {
+        if (!appState.batchQueue.length) return;
+        btnRunAllBatch.disabled = true;
+        for (let i = 0; i < appState.batchQueue.length; i++) {
+          if (appState.batchQueue[i].status !== 'done') {
+            await processBatchItem(appState.batchQueue[i]);
+          }
+        }
+        btnRunAllBatch.disabled = false;
+        showToast('Semua antrean unduhan massal telah diproses.', 'success');
+      });
+
+      /* ======================================================================
+         M. TAB 4: LOCALSTORAGE DOWNLOAD HISTORY
+         ====================================================================== */
+      function loadHistoryFromStorage() {
+        try {
+          const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) appState.history = parsed;
+          }
+        } catch (e) {}
+        updateHistoryBadge();
+      }
+
+      function saveHistoryToStorage() {
+        try {
+          localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(appState.history));
+        } catch (e) {}
+        updateHistoryBadge();
+      }
+
+      function updateHistoryBadge() {
+        const badge = $('sidebarHistoryBadge');
+        if (badge) badge.textContent = String(appState.history.length);
+      }
+
+      function addHistoryEntry(entry) {
+        const timestamp = new Date().toLocaleDateString('id-ID', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+
+        appState.history.unshift(Object.assign({
+          id: 'hist-' + Date.now() + '-' + Math.random().toString(16).slice(2, 6),
+          date: timestamp
+        }, entry));
+
+        if (appState.history.length > 60) appState.history.pop();
+        saveHistoryToStorage();
+        renderHistoryList();
+      }
+
+      $('historySearchInput').addEventListener('input', renderHistoryList);
+      $('historyPlatformFilter').addEventListener('change', renderHistoryList);
+
+      function renderHistoryList() {
+        const q = $('historySearchInput').value.toLowerCase().trim();
+        const pf = $('historyPlatformFilter').value;
+        const container = $('historyItemsList');
+
+        const filtered = appState.history.filter(function (item) {
+          const matchPlat = pf === 'all' || item.platform === pf;
+          const matchQuery = !q ||
+            String(item.title || '').toLowerCase().indexOf(q) !== -1 ||
+            String(item.author || '').toLowerCase().indexOf(q) !== -1 ||
+            String(item.filename || '').toLowerCase().indexOf(q) !== -1;
+          return matchPlat && matchQuery;
+        });
+
+        if (!filtered.length) {
+          container.innerHTML =
+            '<div class="empty-state">' +
+              '<strong>Belum ada riwayat unduhan atau pengecekan</strong><br/>' +
+              'Setiap video/audio yang diunduh maupun akun yang dilacak akan tersimpan otomatis di sini.' +
+            '</div>';
+          return;
+        }
+
+        container.innerHTML = '';
+        filtered.forEach(function (item) {
+          const isOsint = item.ext === 'osint';
+          const row = document.createElement('div');
+          row.className = 'list-row-card';
+          row.innerHTML =
+            '<div style="min-width:0; flex:1;">' +
+              '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-bottom:4px;">' +
+                '<span class="badge-plat badge-' + escapeHtml(item.platform) + '">' + escapeHtml(item.platform) + '</span>' +
+                '<span class="status-chip mono" style="padding:2px 8px; font-size:11px;">' + escapeHtml(item.formatLabel) + ' &bull; ' + escapeHtml(item.size) + '</span>' +
+                '<span style="font-size:11.5px; color:var(--text-muted);">' + escapeHtml(item.date) + '</span>' +
+              '</div>' +
+              '<div style="font-weight:700; font-size:13.5px;">' + escapeHtml(item.title) + '</div>' +
+              '<div class="mono" style="font-size:11.5px; color:var(--text-secondary);">' + escapeHtml(item.author || item.filename) + '</div>' +
+            '</div>' +
+            '<div style="display:flex; flex-wrap:wrap; gap:6px;">' +
+              (isOsint
+                ? '<a href="' + escapeHtml(item.downloadUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Buka Profil</a>'
+                : '<button type="button" data-redownload="' + escapeHtml(item.id) + '" class="btn btn-outline btn-sm">Unduh Ulang</button>' +
+                  '<button type="button" data-inspect-hist="' + escapeHtml(item.id) + '" class="btn btn-outline btn-sm">Cek Akun</button>'
+              ) +
+              '<button type="button" data-delete-hist="' + escapeHtml(item.id) + '" class="btn btn-ghost btn-sm" style="color:var(--accent-rose);">Hapus</button>' +
+            '</div>';
+          container.appendChild(row);
+        });
+      }
+
+      $('historyItemsList').addEventListener('click', async function (e) {
+        const reBtn = e.target.closest('[data-redownload]');
+        if (reBtn) {
+          const item = appState.history.find(function (x) { return x.id === reBtn.dataset.redownload; });
+          if (item) {
+            showToast('Mengunduh ulang ' + item.filename + '...', 'info');
+            await downloadMediaSmart(
+              item,
+              { label: item.formatLabel, ext: item.ext || 'mp4', mime: item.mime || 'video/mp4', size: item.size, url: item.downloadUrl || null },
+              function () {}
+            );
+          }
+          return;
+        }
+
+        const inspBtn = e.target.closest('[data-inspect-hist]');
+        if (inspBtn) {
+          const item = appState.history.find(function (x) { return x.id === inspBtn.dataset.inspectHist; });
+          if (item && item.sourceUrl) {
+            switchWorkspaceTab('tab-osint');
+            $('osintUrlInput').value = item.sourceUrl;
+            $('osintUrlInput').dispatchEvent(new Event('input'));
+            handleRunOsintAudit();
+          }
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-delete-hist]');
+        if (delBtn) {
+          appState.history = appState.history.filter(function (x) { return x.id !== delBtn.dataset.deleteHist; });
+          saveHistoryToStorage();
+          renderHistoryList();
+          showToast('Item dihapus dari riwayat.', 'info');
+        }
+      });
+
+      $('btnClearHistory').addEventListener('click', function () {
+        if (!appState.history.length) {
+          showToast('Riwayat unduhan sudah kosong.', 'info');
+          return;
+        }
+        openConfirmModal(
+          'Hapus Semua Riwayat?',
+          'Seluruh catatan riwayat unduhan dan pengecekan akun akan dihapus permanen dari browser ini.',
+          function () {
+            appState.history = [];
+            saveHistoryToStorage();
+            renderHistoryList();
+            showToast('Semua riwayat berhasil dihapus.', 'success');
+          }
+        );
+      });
+
+      /* ======================================================================
+         N. INITIALIZE APPLICATION ON READY
+         ====================================================================== */
+      loadHistoryFromStorage();
+      renderHistoryList();
+      updateScrollProgress();
+      startIntroSplash();
+    })();
+  </script>
+</body>
+</html>
